@@ -1,289 +1,33 @@
-# 🚀 Learning Journey Repository
+# 全栈与 AI 学习路线
 
-<div align="center">
+我用这个仓库整理学习笔记、代码练习和项目资料。学习从前端与 Java 全栈开始，再进入 Python、AI 应用与 Agent 开发，最后深入算法和大模型开发。
 
+**[查看完整学习路线](全栈与%20AI%20学习路线.md)**
 
-### 📚 Personal Learning Roadmap & Knowledge Base
+## 学习顺序
 
-### 📚 💻 Full Stack Development & AI Agent Learning Repository
-### 🤖 全栈开发与 AI Agent 学习路线仓库
+| 阶段 | 学习内容 |
+| --- | --- |
+| 01–04 前端与 Java 全栈 | HTML、CSS、JavaScript、TypeScript、Vue → Java SE、MySQL → Spring Boot 与前后端联调 |
+| 05–06 Python 与 AI 入门 | Python、FastAPI → 模型 API、结构化输出和流式响应 |
+| 07–08 AI Agent 与 AI 全栈 | Agent、MCP → Coze、Dify 工作流 → LangChain、LangGraph、RAG → AI 应用联调、评估与部署 |
+| 09–13 算法与模型开发 | 数据处理、算法与数学 → 机器学习、PyTorch、NLP 与 Transformer → 预训练、微调、推理部署及多模态 |
 
-</div>
+## 笔记与代码
 
----
+| 目录 | 内容 |
+| --- | --- |
+| [Frontend-NOTES](Frontend-NOTES/) | HTML、CSS、JavaScript、Ajax 与 Axios、Vue、Git、Node.js、Webpack 笔记及前端练习 |
+| [java](java/) | Java SE 笔记，包括面向对象、集合、I/O、并发和网络编程 |
+| [MySQL](MySQL/) | SQL、函数、约束、多表查询和事务笔记 |
+| [Java-Backend-NOTES](Java-Backend-NOTES/) | Java 后端笔记目录 |
 
-# 📖 Introduction | 仓库简介
+## 学习方式
 
-## 中文
+先理解核心概念，再用代码或项目验证。边学边记，定期复盘问题和错误。希望通过持续整理笔记、参与开源和积累作品，逐步具备独立开发与交付全栈和 AI 应用的能力。
 
-这是一个用于记录我个人技术学习路线的 GitHub 仓库。
-仓库主要用于整理：
+欢迎交流学习经验，也欢迎通过 Issues 指出笔记中的问题。
 
-* 📘 学习笔记
-* 💻 代码练习
-* 🛠️ 项目实践
-* 📑 阶段总结
-* 🚀 技术探索
+## English Overview
 
-目前主要学习方向包括：
-
-* 前端开发（HTML / CSS / JavaScript）
-* 数据库（MySQL）
-* Java SE
-* Java 后端与全栈开发
-* Python 与 AI 开发
-
-我希望通过这个仓库，将自己的学习过程系统化、长期化，并持续积累开发经验。
-
-[全栈与 AI 学习路线](全栈与%20AI%20学习路线.md)整理了从前端和 Java 全栈，到 Python、AI 应用、算法和模型开发的学习顺序。
-
----
-
-## English
-
-This repository is my personal technology learning archive on GitHub.
-
-It is mainly used to store:
-
-* 📘 Learning notes
-* 💻 Coding exercises
-* 🛠️ Project practice
-* 📑 Stage summaries
-* 🚀 Technical exploration
-
-Current learning areas include:
-
-* Front-end Development (HTML / CSS / JavaScript)
-* Database (MySQL)
-* Java SE
-* Java Backend and Full-Stack Development
-* Python and AI Development
-
-The goal of this repository is to systematically document my learning journey and continuously improve my development skills.
-
-The [Full-Stack and AI Learning Roadmap (Chinese)](全栈与%20AI%20学习路线.md) covers frontend and Java full-stack development, followed by Python, AI applications, algorithms, and model development.
-
----
-
-# 🎯 Learning Roadmap | 学习路线
-
-```text id="4m4h4n"
-Frontend Development
-        ↓
-Database & SQL
-        ↓
-Java SE Fundamentals
-        ↓
-Backend Development
-        ↓
-Full Stack Development
-        ↓
-AI Agent & Intelligent Applications
-```
-
----
-
-# 🧠 Current Learning Stack | 当前学习技术栈
-
-<table>
-<tr>
-<td align="center" width="180">
-
-### 🌐 Frontend
-
-HTML
-CSS
-JavaScript
-Responsive Layout
-
-</td>
-
-<td align="center" width="180">
-
-### 🗄️ Database
-
-MySQL
-SQL
-Table Design
-Index & Query
-
-</td>
-
-<td align="center" width="180">
-
-### ☕ Java SE
-
-OOP
-Collections
-IO
-Multithreading
-
-</td>
-
-<td align="center" width="180">
-
-### ⚙️ Backend
-
-API Development
-Spring Ecosystem
-Project Structure
-
-</td>
-
-<td align="center" width="180">
-
-### 🤖 AI Agent
-
-Prompt Engineering
-Workflow
-Tool Calling
-Agent Practice
-
-</td>
-</tr>
-</table>
-
----
-
-# 📂 Repository Structure | 仓库结构
-
-```text id="pw84f0"
-.
-├── frontend/          # Front-end notes & practice
-├── database/          # Database learning & SQL exercises
-├── javase/            # Java SE fundamentals & examples
-├── backend/           # Backend development learning
-├── ai-agent/          # AI Agent exploration & practice
-├── projects/          # Mini projects & integrated practice
-├── notes/             # General notes & reflections
-└── README.md          # Repository documentation
-```
-
----
-
-# 📚 Learning Philosophy | 学习方式
-
-## 中文
-
-我的学习方式主要包括：
-
-* 📖 先理解核心概念，再进行代码实践
-* ✍️ 边学习边整理笔记
-* 💡 通过项目和练习巩固知识
-* 🔍 定期复盘问题与错误
-* 🚀 持续更新学习内容
-
----
-
-## English
-
-My learning approach includes:
-
-* 📖 Understanding concepts before coding
-* ✍️ Taking notes while learning
-* 💡 Reinforcing knowledge through projects
-* 🔍 Reviewing mistakes and solutions regularly
-* 🚀 Continuously updating learning content
-
-
-
-# 🛠️ What You Can Find Here | 仓库内容
-
-## 📘 Notes
-
-* Technical notes
-* Knowledge summaries
-* Learning reflections
-
-## 💻 Practice
-
-* Coding exercises
-* Algorithm practice
-* Syntax examples
-
-## 🚀 Projects
-
-* Mini projects
-* Backend practice projects
-* Full stack experiments
-* AI Agent demos
-
----
-
-# 🔥 Future Plans | 后续计划
-
-* [ ] Complete front-end learning system
-* [ ] Learn Spring Boot deeply
-* [ ] Build full-stack projects
-* [ ] Explore AI Agent workflows
-* [ ] Participate in competitions & open-source projects
-* [ ] Build personal technical portfolio
-
----
-
-# 🌟 Goals | 目标
-
-## 中文
-
-希望未来能够：
-
-* 成为具备全栈能力的软件开发者
-* 深入学习 AI Agent 与智能应用方向
-* 独立完成完整项目开发
-* 积累真实项目经验
-* 持续提升工程能力与技术深度
-
----
-
-## English
-
-Future goals:
-
-* Become a full-stack developer
-* Explore AI Agent and intelligent applications deeply
-* Build complete projects independently
-* Gain real-world project experience
-* Continuously improve engineering skills
-
----
-
-# 📅 Changelog | 更新记录
-
-```text id="t4d0db"
-2026-05-07
-- Created repository structure
-- Added bilingual README
-- Added learning roadmap
-- Added progress tracking
-```
-
----
-
-# 🤝 Contributions | 交流与建议
-
-如果你也在学习：
-
-* Front-end
-* Java
-* Backend Development
-* Database
-* AI Agent
-
-欢迎一起交流学习。
-
-If you are also learning similar technologies, feel free to communicate and share ideas.
-
----
-
-# ⭐ Final Words | 结尾
-
-> “The best way to learn programming is to keep building.”
-> “学习编程最好的方式，就是不断实践。”
-
----
-
-<div align="center">
-
-### 🚀 Keep Learning, Keep Building.
-
-</div>
+This repository collects my learning notes, coding exercises, and project materials. My learning sequence starts with frontend and Java full-stack development, then moves through Python, AI applications, and agents before covering algorithms, model training, and deployment. [Full learning roadmap (Chinese)](全栈与%20AI%20学习路线.md)
