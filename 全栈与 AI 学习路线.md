@@ -4,7 +4,7 @@
 
 **前端与 Java 全栈**　[01 前端开发](#01-前端开发) · [02 Java SE](#02-java-se) · [03 MySQL](#03-mysql-与数据建模) · [04 Java 全栈](#04-spring-boot-与-java-全栈)
 
-**AI 应用开发**　[05 Python 与 FastAPI](#05-python-与-fastapi) · [06 大模型应用](#06-大模型应用与-ai-全栈) · [07 LangChain 与 RAG](#07-langchain-与-rag) · [08 LangGraph、MCP 与 Agent](#08-langgraphmcp-与-agent)
+**AI 基础与 Agent 开发**　[05 Python 与 FastAPI](#05-python-与-fastapi) · [06 AI 基础与大模型应用](#06-ai-基础与大模型应用) · [07 AI Agent 开发](#07-ai-agent-开发) · [08 LangChain RAG 与 Agent 工程化](#08-langchain-rag-与-agent-工程化)
 
 **算法与模型开发**　[09 数据、算法与数学](#09-数据处理数据结构与数学) · [10 机器学习](#10-机器学习与模型评估) · [11 深度学习与 NLP](#11-pytorch深度学习与-nlp) · [12 大模型训练与部署](#12-大模型预训练微调与部署) · [13 多模态与 AI 进阶](#13-多模态与-ai-进阶方向)
 
@@ -49,29 +49,28 @@
 3. **服务开发基础**　HTTP 客户端、JSON、CSV、环境变量 → 日志、`pytest` → `async/await`、线程与进程。
 4. **FastAPI**　路由 → Pydantic 参数校验 → 依赖注入与异常处理 → 文件上传、数据库访问、接口测试与流式响应。
 
-## 06 大模型应用与 AI 全栈
+## 06 AI 基础与大模型应用
 
-1. **模型接入**　语言模型、嵌入模型、视觉语言模型 → 模型 API、消息、Token、上下文与采样 → Ollama 本地模型接入。
-2. **模型输出**　单轮和多轮对话 → 流式输出 → 结构化 JSON、Schema 校验 → 超时、异常与重试。
+1. **模型接入**　语言模型、嵌入模型、视觉语言模型 → 模型 API、消息、Token、上下文与采样 → Ollama 本地模型 API。
+2. **模型输出**　单轮和多轮对话 → 流式输出 → 结构化 JSON、Pydantic 校验 → 超时、异常与重试。
 3. **Vue 与 FastAPI 联调**　对话界面、会话存储、SSE、取消和错误状态 → 用户权限、服务端模型凭证、文件上传。
-4. **发布与评估**　Docker 部署 → 请求跟踪、限流、缓存与模型回退 → 固定测试集、延迟、Token 用量和成本统计。
+4. **统一模型服务**　模型路由与回退 → 请求跟踪、限流和缓存 → Token、延迟、成本与回归评估。
 
-## 07 LangChain 与 RAG
+## 07 AI Agent 开发
 
-1. **LangChain 环境与模型接口**　Python 虚拟环境 → LangChain 和一个模型服务商适配包 → `init_chat_model` → 消息对象、`invoke`、`stream`、`batch`。
-2. **LangChain 结构化输出与链式处理**　Pydantic Schema、`with_structured_output` → 输入映射、组件组合、结果校验、错误处理。
-3. **LangChain 文档与检索组件**　`Document` → 文档加载器 → 文本切分器 → Embedding → Vector Store → Retriever。PDF、DOCX、网页解析与扫描件 OCR。
-4. **LangChain 两步 RAG**　清洗、分块、元数据 → 内存向量索引 → 召回 → 模型生成带引用的回答 → 用 pgvector 或 Milvus 持久化索引。
-5. **检索与索引优化**　BM25、向量召回 → 混合检索、重排 → 查询改写、多路召回、元数据与权限过滤 → 增量索引、缓存、按需检索。
-6. **RAG 评估**　标注问答集、Recall@K → 引用正确性、答案相关性、事实依据和拒答 → Ragas、人工抽查与错误归因 → 数据授权、隐私和版本记录。
+[极客时间《AI Agent 全栈工程师训练营》](https://u.geekbang.com/subject/35) · 第 1 章对应阶段 06，第 2–3 章对应阶段 07。
 
-## 08 LangGraph、MCP 与 Agent
+1. **LangChain 基础**　模型适配包、消息对象、`init_chat_model` → `invoke`、`stream`、`batch` → Pydantic 与 `with_structured_output` → 组件组合和输出校验。
+2. **第 2 章 · Function Calling 与工具运行**　工具参数 Schema、参数校验与结果回传 → `bind_tools` → 用 `create_agent` 组织单工具循环 → 工具权限、超时、幂等性与审计 → MCP 客户端、服务端及工具接入。
+3. **第 3 章 · Agent Loop 与工作流**　模型决策、调用工具、接收结果、继续或退出 → 多步任务与状态机 → LangGraph 的 State、节点、边、条件路由和人工确认。
+4. **任务恢复**　超时、重试、检查点、幂等执行与预算上限 → 只读代码库 Agent → 会话状态与失败恢复。Coze、Dify 的节点、分支和发布流程作为同阶段工具对照。
 
-1. **LangChain 工具调用与 Agent 入门**　Function Calling → 工具参数 Schema、参数校验和返回值 → `bind_tools` → `create_agent` 与单一只读工具循环。
-2. **工作流编排**　Coze、Dify 的变量、节点、插件、条件分支与发布 → Python 控制流 → LangGraph 的 State、节点、边、条件路由和并行分支。
-3. **Agent 运行与恢复**　工具选择、执行上限和退出条件 → 超时、重试与错误分支 → 检查点、会话状态、长期记忆和任务恢复。
-4. **权限与工具集成**　工具权限、敏感操作确认、幂等性与审计 → MCP 客户端、服务端和工具接入 → 沙箱与工具管理。
-5. **多 Agent 与运行观测**　任务分工、路由、交接与子图 → A2A 基础 → Langfuse 或 LangSmith → 任务成功率、工具参数准确率、耗时、成本与回归评估。
+## 08 LangChain RAG 与 Agent 工程化
+
+1. **第 4 章 · 上下文、记忆与 RAG**　区分运行状态、会话历史和长期记忆 → LangChain 的 `Document`、加载器、切分器、Embedding、Vector Store、Retriever → 两步 RAG 与带引用的生成。
+2. **RAG 检索与评估**　PDF、DOCX、网页和 OCR → 元数据、索引和权限过滤 → BM25、向量召回、混合检索和重排 → 查询改写、增量索引 → Recall@K、Ragas、引用准确性和拒答。向量索引从内存过渡到 pgvector 或 Milvus。
+3. **第 5 章 · 多 Agent、Skills 与评估**　任务分工、路由、交接和子图 → Skills 与 A2A 基础 → 任务成功率、工具调用准确率、耗时、成本和回归评估。
+4. **第 6–7 章 · Agent 上线与交付**　Docker 部署、日志、监控和回退 → Langfuse 或 LangSmith 链路观测 → 工具权限、人工审批、隐私与数据版本 → 从单工具 Agent 到带检索的多步骤服务。
 
 ## 09 数据处理、数据结构与数学
 
