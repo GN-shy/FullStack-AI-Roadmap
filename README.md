@@ -17,9 +17,6 @@
 ## 中文
 
 这是一个用于记录我个人技术学习路线的 GitHub 仓库。
-
-我的[全栈与 AI 学习路线](全栈与%20AI%20学习路线.md)从前端和 Java 全栈开始，接着学习 Python、LangChain、RAG 与 Agent，再进入算法、机器学习和大模型训练与部署。
-
 仓库主要用于整理：
 
 * 📘 学习笔记
@@ -33,18 +30,18 @@
 * 前端开发（HTML / CSS / JavaScript）
 * 数据库（MySQL）
 * Java SE
-* 后端开发
-* AI Agent
+* Java 后端与全栈开发
+* Python 与 AI 开发
 
 我希望通过这个仓库，将自己的学习过程系统化、长期化，并持续积累开发经验。
+
+[全栈与 AI 学习路线](全栈与%20AI%20学习路线.md)整理了从前端和 Java 全栈，到 Python、AI 应用、算法和模型开发的学习顺序。
 
 ---
 
 ## English
 
 This repository is my personal technology learning archive on GitHub.
-
-My [Full-Stack and AI Learning Roadmap (Chinese)](全栈与%20AI%20学习路线.md) starts with frontend and Java full-stack development, then covers Python, LangChain, RAG, and agents before moving into algorithms, machine learning, and model training and deployment.
 
 It is mainly used to store:
 
@@ -59,10 +56,12 @@ Current learning areas include:
 * Front-end Development (HTML / CSS / JavaScript)
 * Database (MySQL)
 * Java SE
-* Back-end Development
-* AI Agent
+* Java Backend and Full-Stack Development
+* Python and AI Development
 
 The goal of this repository is to systematically document my learning journey and continuously improve my development skills.
+
+The [Full-Stack and AI Learning Roadmap (Chinese)](全栈与%20AI%20学习路线.md) covers frontend and Java full-stack development, followed by Python, AI applications, algorithms, and model development.
 
 ---
 
