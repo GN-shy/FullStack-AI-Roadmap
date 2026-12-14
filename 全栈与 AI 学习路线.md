@@ -4,7 +4,7 @@
 
 **前端与 Java 全栈**　[01 前端开发](#01-前端开发) · [02 Java SE](#02-java-se) · [03 MySQL](#03-mysql-与数据建模) · [04 Java 全栈](#04-spring-boot-与-java-全栈)
 
-**AI 基础与 Agent 开发**　[05 Python 与 FastAPI](#05-python-与-fastapi) · [06 AI 基础与大模型应用](#06-ai-基础与大模型应用) · [07 AI Agent 开发](#07-ai-agent-开发) · [08 LangChain RAG 与 Agent 工程化](#08-langchain-rag-与-agent-工程化)
+**AI 入门、Agent 与 AI 全栈**　[05 Python 与 FastAPI](#05-python-与-fastapi) · [06 AI 入门](#06-ai-入门) · [07 AI Agent 开发训练营](#07-ai-agent-开发训练营) · [08 AI 全栈开发进阶](#08-ai-全栈开发进阶)
 
 **算法与模型开发**　[09 数据、算法与数学](#09-数据处理数据结构与数学) · [10 机器学习](#10-机器学习与模型评估) · [11 深度学习与 NLP](#11-pytorch深度学习与-nlp) · [12 大模型训练与部署](#12-大模型预训练微调与部署) · [13 多模态与 AI 进阶](#13-多模态与-ai-进阶方向)
 
@@ -49,28 +49,34 @@
 3. **服务开发基础**　HTTP 客户端、JSON、CSV、环境变量 → 日志、`pytest` → `async/await`、线程与进程。
 4. **FastAPI**　路由 → Pydantic 参数校验 → 依赖注入与异常处理 → 文件上传、数据库访问、接口测试与流式响应。
 
-## 06 AI 基础与大模型应用
+## 06 AI 入门
 
-1. **模型接入**　语言模型、嵌入模型、视觉语言模型 → 模型 API、消息、Token、上下文与采样 → Ollama 本地模型 API。
-2. **模型输出**　单轮和多轮对话 → 流式输出 → 结构化 JSON、Pydantic 校验 → 超时、异常与重试。
-3. **Vue 与 FastAPI 联调**　对话界面、会话存储、SSE、取消和错误状态 → 用户权限、服务端模型凭证、文件上传。
-4. **统一模型服务**　模型路由与回退 → 请求跟踪、限流和缓存 → Token、延迟、成本与回归评估。
+1. **AI 基本概念**　机器学习、深度学习与大模型 → 文本模型、嵌入模型、图像与语音模型 → 训练、推理与应用接入。
+2. **LLM 基础**　Token、上下文窗口、消息角色、采样参数、输出长度 → 单轮与多轮对话 → 用量、延迟和成本。
+3. **基本模型调用**　模型 API 与密钥管理 → Python 发起请求 → 读取结构化 JSON → 超时、异常与重试 → Ollama 本地模型接口。
+4. **最小应用链路**　Vue 输入 → FastAPI 参数校验 → 模型接口 → 单次返回与 SSE 流式输出。
 
-## 07 AI Agent 开发
+## 07 AI Agent 开发训练营
 
-[极客时间《AI Agent 全栈工程师训练营》](https://u.geekbang.com/subject/35) · 第 1 章对应阶段 06，第 2–3 章对应阶段 07。
+[极客时间《AI Agent 全栈工程师训练营》](https://u.geekbang.com/subject/35) · 第 1–7 章按顺序学习。
 
-1. **LangChain 基础**　模型适配包、消息对象、`init_chat_model` → `invoke`、`stream`、`batch` → Pydantic 与 `with_structured_output` → 组件组合和输出校验。
-2. **第 2 章 · Function Calling 与工具运行**　工具参数 Schema、参数校验与结果回传 → `bind_tools` → 用 `create_agent` 组织单工具循环 → 工具权限、超时、幂等性与审计 → MCP 客户端、服务端及工具接入。
-3. **第 3 章 · Agent Loop 与工作流**　模型决策、调用工具、接收结果、继续或退出 → 多步任务与状态机 → LangGraph 的 State、节点、边、条件路由和人工确认。
-4. **任务恢复**　超时、重试、检查点、幂等执行与预算上限 → 只读代码库 Agent → 会话状态与失败恢复。Coze、Dify 的节点、分支和发布流程作为同阶段工具对照。
+1. **第 1 章 · 模型调用与结构化输出**　LLM API → 流式输出、Schema 校验 → 统一模型服务、路由与调用日志。
+2. **第 2 章 · 工具调用与 MCP**　Function Calling、工具参数和结果 → Tool Runtime → MCP 客户端、服务端与工具接入。
+3. **第 3 章 · Agent 循环与状态机**　工具选择、执行和退出 → 多步任务与状态管理 → 面向代码库的 Agent。
+4. **第 4 章 · 上下文与记忆**　任务上下文、会话状态与记忆 → 检索代码库 → 把检索结果交给 Agent。
+5. **第 5 章 · 多 Agent 与评估**　子任务分工与交接 → Skills → 任务完成率、工具调用与回归评估。
+6. **第 6 章 · 工程化与部署**　打包部署 → 日志、指标与调用链 → 故障排查和回退。
+7. **第 7 章 · 综合交付**　把交互界面、任务执行、工具调用、检索、评估和部署连接成可用的应用。
 
-## 08 LangChain RAG 与 Agent 工程化
+## 08 AI 全栈开发进阶
 
-1. **第 4 章 · 上下文、记忆与 RAG**　区分运行状态、会话历史和长期记忆 → LangChain 的 `Document`、加载器、切分器、Embedding、Vector Store、Retriever → 两步 RAG 与带引用的生成。
-2. **RAG 检索与评估**　PDF、DOCX、网页和 OCR → 元数据、索引和权限过滤 → BM25、向量召回、混合检索和重排 → 查询改写、增量索引 → Recall@K、Ragas、引用准确性和拒答。向量索引从内存过渡到 pgvector 或 Milvus。
-3. **第 5 章 · 多 Agent、Skills 与评估**　任务分工、路由、交接和子图 → Skills 与 A2A 基础 → 任务成功率、工具调用准确率、耗时、成本和回归评估。
-4. **第 6–7 章 · Agent 上线与交付**　Docker 部署、日志、监控和回退 → Langfuse 或 LangSmith 链路观测 → 工具权限、人工审批、隐私与数据版本 → 从单工具 Agent 到带检索的多步骤服务。
+1. **低代码工作流（Coze／扣子、Dify）**　Coze 的输入输出、节点和变量 → 模型、插件和知识库节点 → 条件、循环、并行、代码节点与错误分支 → 试跑、日志与发布。再用 Dify 对照同类流程及 API 接入。
+2. **LangChain 与代码式工作流**　模型适配包、消息对象、`init_chat_model` → `invoke`、`stream`、`batch` → Pydantic 和 `with_structured_output` → 组件组合、`bind_tools`、`create_agent` → LangGraph 状态、节点、路由、检查点和人工确认。
+3. **文档与知识库 RAG**　PDF、DOCX、网页、OCR → `Document`、加载器与切分器 → Embedding、向量库与 Retriever → pgvector 或 Milvus → BM25、混合检索、重排与引用 → 增量索引、权限过滤。
+4. **实用 AI 功能**　问答、摘要、分类、结构化抽取、文本生成 → 图像理解、文档识别、语音识别与合成 → 多模态输入、文件存储和结果呈现。
+5. **AI 前端与后端**　Vue 对话、上传、引用、工具审批和任务进度 → FastAPI、登录授权、会话与数据库 → SSE、异步队列、取消、失败恢复与幂等。
+6. **质量与运行**　固定测试集 → RAG 的 Recall@K、引用和拒答 → Agent 的任务完成率和工具正确率 → Ragas、Langfuse 或 LangSmith → 版本管理、限流、隐私、成本和可观测性。
+7. **完整 AI 全栈交付**　Vue + FastAPI + 模型接口 + 知识库 + Agent 工具 → Docker、CI、日志与监控 → 上线、用户反馈和回滚。
 
 ## 09 数据处理、数据结构与数学
 
