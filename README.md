@@ -1,8 +1,27 @@
-# 全栈与 AI 学习路线
+# 🚀 Learning Journey Repository
 
-我用这个仓库整理学习笔记、代码练习和项目资料。学习从前端与 Java 全栈开始，再进入 Python、AI 应用与 Agent 开发，最后深入算法和大模型开发。
+<div align="center">
 
-**[查看完整学习路线](全栈与%20AI%20学习路线.md)**
+### 📚 Personal Learning Roadmap & Knowledge Base
+
+### 💻 Full Stack Development & AI Learning Repository
+### 🤖 全栈开发与 AI 学习路线仓库
+
+</div>
+
+---
+
+## 📖 Introduction | 仓库简介
+
+这是一个用于记录我个人技术学习路线的 GitHub 仓库。我从前端与 Java 全栈开始学习，接下来学习 Python、AI 应用与 Agent 开发，再深入算法和大模型开发。
+
+- 📘 学习笔记与知识点整理
+- 💻 代码练习与项目实践
+- 📑 阶段总结与技术探索
+
+📚 **[查看完整学习路线](全栈与%20AI%20学习路线.md)**
+
+---
 
 ## 学习顺序
 
