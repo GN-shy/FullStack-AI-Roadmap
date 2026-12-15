@@ -1,11 +1,12 @@
-# 🚀 Learning Journey Repository
-
 <div align="center">
 
-### 📚 Personal Learning Roadmap & Knowledge Base
+# 🚀 FullStack-AI-Roadmap
 
-### 💻 Full Stack Development & AI Learning Repository
-### 🤖 全栈开发与 AI 学习路线仓库
+**全栈开发与 AI 工程学习记录**
+
+Frontend · Java Full Stack · Python · AI Applications · Model Development
+
+[完整学习路线](%E5%85%A8%E6%A0%88%E4%B8%8E%20AI%20%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF.md) · [笔记索引](#notes) · [代码练习](#practice)
 
 </div>
 
@@ -13,63 +14,43 @@
 
 ## 📖 Introduction | 仓库简介
 
-这是一个用于记录我个人技术学习路线的 GitHub 仓库。我从前端与 Java 全栈开始学习，接下来学习 Python、AI 应用与 Agent 开发，再深入算法和大模型开发。
-
-- 📘 学习笔记与知识点整理
-- 💻 代码练习与项目实践
-- 📑 阶段总结与技术探索
-
-📚 **[查看完整学习路线](全栈与%20AI%20学习路线.md)**
-
----
+我在这里整理前端、Java 和 MySQL 的学习笔记与代码练习，并记录从 Java 全栈走向 Python、AI 应用和模型开发的学习路线。笔记按技术主题组织，工程案例与概念笔记可以直接跳转。
 
 ## 🎯 Learning Roadmap | 学习路线
 
-- 🌐 **01–04 前端与 Java 全栈** — HTML、CSS、JavaScript、TypeScript、Vue → Java SE、MySQL → Spring Boot 与前后端联调
-- 🐍 **05–06 Python 与 AI 入门** — Python、FastAPI → 模型 API、结构化输出与流式响应
-- 🤖 **07–08 AI Agent 与 AI 全栈** — Agent、MCP → Coze、Dify 工作流 → LangChain、LangGraph、RAG → AI 应用联调、评估与部署
-- 🧠 **09–13 算法与模型开发** — 数据处理、算法与数学 → 机器学习、PyTorch、NLP 与 Transformer → 预训练、微调、推理部署与多模态
+| 阶段 | 学习顺序 |
+| --- | --- |
+| **01–04 前端与 Java 全栈** | HTML、CSS、JavaScript、TypeScript、Vue → Java SE、MySQL → Spring Boot 与前后端联调 |
+| **05–06 Python 与 AI 入门** | Python、FastAPI → 模型 API、结构化输出与流式响应 |
+| **07–08 AI Agent 与 AI 全栈** | 工具调用、MCP 与 Agent → Coze、Dify 工作流 → LangChain、LangGraph、RAG → AI 应用交付 |
+| **09–13 算法与模型开发** | 数据与数学、数据结构与算法 → 机器学习、PyTorch、NLP、Transformer → 训练、微调与推理部署 → 多模态与进阶方向 |
 
----
+<a name="notes"></a>
 
-## 📂 Repository Structure | 仓库目录
+## 📚 Notes | 笔记索引
 
-- 🌐 **[Frontend-NOTES](Frontend-NOTES/)** — HTML、CSS、JavaScript、Ajax 与 Axios、Vue、Git、Node.js、Webpack 笔记及前端练习
-- ☕ **[java](java/)** — Java SE 笔记，涵盖面向对象、集合、I/O、并发和网络编程
-- 🗄️ **[MySQL](MySQL/)** — SQL、函数、约束、多表查询和事务笔记
-- ⚙️ **[Java-Backend-NOTES](Java-Backend-NOTES/)** — Java 后端笔记目录
+| 主题 | 推荐入口 | 按主题浏览 |
+| --- | --- | --- |
+| HTML 与 CSS | [HTML5](Frontend-NOTES/HTML-NOTES/HTML5.md) · [响应式网页开发](Frontend-NOTES/CSS-NOTES/%E5%93%8D%E5%BA%94%E7%BD%91%E9%A1%B5%E5%BC%80%E5%8F%91.md) | [HTML](Frontend-NOTES/HTML-NOTES) · [CSS](Frontend-NOTES/CSS-NOTES) |
+| JavaScript 与网络请求 | [JavaScript 原型](Frontend-NOTES/JavaScript-NOTES/%E5%8E%9F%E5%9E%8B.md) · [Promise 与 Axios 封装](Frontend-NOTES/Ajax-Notes/7.%20Promise%20%E5%9F%BA%E7%A1%80%E4%B8%8E%20Axios%20%E5%8E%9F%E7%90%86%E5%B0%81%E8%A3%85.md) | [JavaScript](Frontend-NOTES/JavaScript-NOTES) · [Ajax 与 Axios](Frontend-NOTES/Ajax-Notes) |
+| Vue | [Vue 3 入门与响应式](Frontend-NOTES/vue-notes/24.%20Vue3%20%E5%85%A5%E9%97%A8%E3%80%81Vite%20%E4%B8%8E%E5%93%8D%E5%BA%94%E5%BC%8F%20API.md) · [Pinia 状态管理](Frontend-NOTES/vue-notes/27.%20Vue3%20Pinia%20%E7%8A%B6%E6%80%81%E7%AE%A1%E7%90%86%E4%B8%8E%E6%8C%81%E4%B9%85%E5%8C%96.md) | [Vue 2／Vue 3](Frontend-NOTES/vue-notes) |
+| 前端工程化 | [Git 分支管理与合并冲突](Frontend-NOTES/Git/3.%20%E5%88%86%E6%94%AF%E7%AE%A1%E7%90%86%E4%B8%8E%E5%90%88%E5%B9%B6%E5%86%B2%E7%AA%81.md) | [Git](Frontend-NOTES/Git) · [Node.js](Frontend-NOTES/Node.js) · [Webpack](Frontend-NOTES/WebPack) |
+| Java SE | [集合](java/31.%E9%9B%86%E5%90%88.md) · [多线程](java/36.%E5%A4%9A%E7%BA%BF%E7%A8%8B.md) | [Java SE](java) |
+| MySQL | [多表查询](MySQL/%E5%A4%9A%E8%A1%A8%E6%9F%A5%E8%AF%A2.md) · [事务](MySQL/%E4%BA%8B%E5%8A%A1.md) | [MySQL](MySQL) |
 
----
+Java 后端入口见 [Java 后端笔记目录](Java-Backend-NOTES)。
 
-## 📚 Learning Philosophy | 学习方式
+<a name="practice"></a>
 
-- 📖 先理解核心概念，再用代码或项目验证。
-- ✍️ 边学习边记笔记，整理关键知识点。
-- 🔍 定期复盘遇到的问题，记录原因和解决方法。
+## 🛠️ Practice | 代码练习
 
----
+- **[小兔鲜儿首页源码](Frontend-NOTES/css%E7%BB%BC%E5%90%88%E7%BB%83%E4%B9%A0--%E5%B0%8F%E5%85%94%E9%B2%9C%E5%84%BF/16-%E5%B0%8F%E5%85%94%E9%B2%9C%E9%A6%96%E9%A1%B5%E9%A1%B9%E7%9B%AE/index.html)** — HTML／CSS 综合练习，包含页面结构、布局样式、静态图片和图标字体。
+- **[前端练习目录](Frontend-NOTES/exercise)** — 收录等高布局、愿望单和视差效果等独立 HTML 练习。
 
-## 🌟 Goals | 学习目标
+## 🤝 Feedback | 交流与建议
 
-- 💻 独立完成全栈和 AI 应用的开发与交付。
-- 🛠️ 通过项目积累实践经验，持续完善自己的作品。
-- 🌱 参与开源项目，在协作中提升工程能力。
-
----
-
-## 🤝 Contributions | 交流与建议
-
-欢迎交流学习经验。发现笔记有问题，也欢迎在 [Issues](https://github.com/GN-shy/FullStack-AI-Roadmap/issues) 里指出。
-
----
+欢迎交流学习经验。如果发现笔记错误、链接失效或代码与讲解不一致，欢迎通过 [Issues](https://github.com/GN-shy/FullStack-AI-Roadmap/issues) 提供对应文件或章节。
 
 ## 🌍 English Overview | 英文简介
 
-This repository collects my learning notes, coding exercises, and project materials.
-
-- 💻 Frontend and Java full-stack development
-- 🐍 Python, FastAPI, and AI fundamentals
-- 🤖 AI applications, agent development, low-code workflows, and RAG
-- 🧠 Algorithms, machine learning, model training, and deployment
-
-📚 **[Full Learning Roadmap (Chinese)](全栈与%20AI%20学习路线.md)**
+A personal learning repository with frontend, Java SE, and MySQL notes and coding exercises. The [Chinese learning roadmap](%E5%85%A8%E6%A0%88%E4%B8%8E%20AI%20%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF.md) continues from frontend and Java full-stack development to Python, AI applications, agents, machine learning, and model development.
