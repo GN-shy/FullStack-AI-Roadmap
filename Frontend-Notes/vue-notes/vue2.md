@@ -51,6 +51,11 @@ Vue 根据状态渲染界面，通过组件拆分页面。Vue 2 已于 2023 年 
 
 ## 响应式、派生值与生命周期
 
+| 用法 | 参数、配置或条件 | 返回值或执行效果 | 使用要点 |
+| --- | --- | --- | --- |
+| 计算属性 `computed(getter)` 或 Options 的 computed | getter 读取基础状态并返回派生值。Vue 3 也接受包含 get、set 的对象。Vue 2 Options 中可为计算属性声明 get 和 set。 | 根据响应式依赖缓存。Vue 3 调用 computed() 得到 Ref，脚本读 `.value`。 | getter 保持纯计算，网络请求、计时器等副作用放 watcher 或事件处理。 |
+| 挂载、更新与卸载钩子 | 初始请求可在状态可用时发起，需要读取渲染 DOM 的操作放 mounted/onMounted。缓存组件另有激活与停用钩子。 | 由运行时在对应阶段调用，用户不用手动调用生命周期。 | 监听器、计时器和外部实例需清理。Vue 2 销毁钩子和 Vue 3 卸载钩子名称不同。 |
+
 ### 响应式追踪与变更边界
 
 Vue 2 初始化时对已存在属性定义 getter/setter。渲染读取数据时收集依赖，写入时通知相关 watcher，组件随后批量更新。已有属性连续改几次，一般会在同一轮更新合并。Vue 2 的对象新增/删除属性和直接按下标赋数组元素有检测限制。预先声明根字段，给嵌套已有响应式对象加字段可用 `this.$set`，删除可用 `this.$delete`。
@@ -82,6 +87,10 @@ export default {
 ```
 
 `filter(predicate)` 返回新数组。模板使用 `filtered`，不用调用。计算属性中避免发请求或改其他状态。项目搜索可以 watch 后加防抖、取消和过期结果保护，也可在表单提交时明确请求，便于控制页码重置。
+
+| 用法 | 参数、配置或条件 | 返回值或执行效果 | 使用要点 |
+| --- | --- | --- | --- |
+| `watch(source, callback, options?)` 与 `watchEffect(effect)` | Vue 3 的 source 可为 Ref、getter、响应式对象或来源数组。callback 收到新旧值和清理注册函数。Vue 2 Options watch 按字段或路径配置。 | Vue 3 返回停止监听的句柄。watchEffect 在同步读取时收集依赖。 | `immediate` 允许首次就执行，deep 追踪嵌套变更。异步任务要取消旧请求或忽略过期结果。 |
 
 ### 生命周期
 
@@ -115,6 +124,10 @@ Vue 2 原生控件由 v-model 协调值和事件；自定义组件默认使用 `
 
 ## 组件化与通信
 
+| 用法 | 参数、配置或条件 | 返回值或执行效果 | 使用要点 |
+| --- | --- | --- | --- |
+| 组件注册与根组件 | 组件定义包含模板和状态逻辑。局部注册写入使用方 components。Vue 2 全局用 Vue.component，Vue 3 用 app.component。 | 在注册范围内的模板标签可渲染对应组件实例。 | 按实际项目区分浏览器构建和单文件组件构建。根组件由项目入口挂载。 |
+
 ### 单文件组件、注册和 Props
 
 `.vue` 单文件组件的 `<template>` 描述结构，`<script>` 导出组件选项，`<style scoped>` 生成带作用域限制的选择器。Vue 2 模板需要一个根节点。组件可用 `Vue.component(name, options)` 全局注册，或通过 `components: { EmployeeRow }` 局部注册。浏览器 DOM 模板中的标签和事件名采用 kebab-case。
@@ -131,6 +144,10 @@ export default { props: { employee: { type: Object, required: true } } }
 
 父组件用 `<EmployeeRow :employee="row" @edit="openEditor" />` 传数据和监听事件。`props` 描述类型、必填、默认值和验证；对象/数组默认值使用工厂函数。子组件通过 `$emit(name, ...args)` 通知父组件，父侧可接 `id`；组件自定义事件不会沿整个组件树冒泡。表单子组件通常将 prop 映射到本地草稿或事件，直接改 prop 或嵌套对象会破坏数据归属。
 
+| 用法 | 参数、配置或条件 | 返回值或执行效果 | 使用要点 |
+| --- | --- | --- | --- |
+| Props、事件和单向数据流 | 父组件传属性，子组件声明类型、required 和默认值。事件 payload 由子组件构造。 | Props 更新来自父组件。子组件用 emit 把变更意图交给父组件处理。 | 对象或数组默认值使用工厂。不要在子组件直接更新父级的状态对象。 |
+
 ### 插槽、自定义 v-model、深层通信
 
 父组件 `<template #default="{ employee }">{{ employee.name.toUpperCase() }}</template>` 消费子组件插槽传出的参数。`<slot name="footer">` 给命名区块，父组件写 `#footer`。Vue 2.6 起可用 `v-slot`，旧工程常有 `slot-scope`。插槽内容运行在父作用域，子方要显式把所需值作为 slot prop 提供。
@@ -145,7 +162,16 @@ export default { props: { value: { type: String, default: '' } } }
 
 父端 `<SearchBox v-model="keyword" />` 默认展开为 `:value="keyword" @input="keyword = $event"`。`model: { prop, event }` 可改约定。`.sync` 对应 `update:propName`。`provide`/`inject` 给深层后代共享依赖，Vue 2 的注入绑定本身没有自动反应性；传入已被观测的对象可保留其属性响应性。跨页面状态用 store，旧 Event Bus 读到 `bus.$on` 时检查相应的 `$off`，迁移时拆清事件来源。
 
+| 用法 | 参数、配置或条件 | 返回值或执行效果 | 使用要点 |
+| --- | --- | --- | --- |
+| Vue 2 组件 `v-model` 与 `.sync` | 默认由父组件传 value，子组件发 input。`.sync` 监听 `update:属性名`。 | 父组件接收 payload 后更新自己的状态。 | 原生表单控件根据类型使用不同值与事件，组件可以通过 model 选项改写默认协议。 |
+| 默认插槽、具名插槽与作用域数据 | 子组件通过 slot 留内容区域，name 指定区域。传给 slot 的属性在父组件通过 v-slot 接收。 | 调用方可以提供内容并读取子组件公开的数据。 | 插槽模板默认在提供内容的一方作用域求值，子组件数据要显式作为插槽属性暴露。 |
+
 ## Vue Router 3 与 Vuex 3
+
+| 用法 | 参数、配置或条件 | 返回值或执行效果 | 使用要点 |
+| --- | --- | --- | --- |
+| Vuex 3 的状态、派生值与更新 | state 保存共享数据，getter 从 state 派生，commit 参数为 mutation 类型和 payload，dispatch 参数为 action 类型和 payload。 | mutation 同步更新，dispatch 返回 Promise。getter 提供计算结果。 | 启用 namespaced 后用模块路径访问。组件读取和发出操作，写入由明确的 mutation 完成。 |
 
 ### 路由配置、参数和守卫
 
@@ -194,6 +220,10 @@ export default new Vuex.Store({
 页面用 `await this.$store.dispatch('login', form)` 等登录完成，异常由组件展示。列表加载状态属于当前页面。大型 store 按业务拆 `modules`，设置 `namespaced: true` 后以 `dispatch('auth/login', payload)` 调用对应模块。严格模式可发现 mutation 外部的状态修改。会话恢复由前后端共同约定，`sessionStorage` 和 `localStorage` 中的值可被同源脚本读取。
 
 ## Vue CLI、webpack 与 Element UI
+
+| 用法 | 参数、配置或条件 | 返回值或执行效果 | 使用要点 |
+| --- | --- | --- | --- |
+| 开发启动、构建与部署路径 | 依赖由 package.json 和锁文件定义。开发命令走项目 scripts，base 或 publicPath 对齐实际部署路径。 | 开发服务便于调试，构建输出静态文件供部署。 | 把项目根目录作为终端位置，先检查脚手架版本与 Node 环境，再运行脚本。 |
 
 ### 构建链和依赖
 
@@ -244,6 +274,10 @@ Vue.use(ElementUI)
 ```
 
 `data` 是行数组，`prop` 选择列字段，复杂单元格用作用域插槽。`total` 是全部符合条件的记录数，`page-size` 是页容量。`current-change` 传新页码，修改筛选要重置为第一页。对话框的 `.sync` 与 `visible` 属于 Element UI 写法。输入校验靠 `el-form` 的 `model`/`rules` 与 `el-form-item` 的 `prop`，`this.$refs.form.validate(valid => …)` 中确认通过再提交。慢请求期间禁止重复提交，校验前后捕获后端业务错误。
+
+| 用法 | 参数、配置或条件 | 返回值或执行效果 | 使用要点 |
+| --- | --- | --- | --- |
+| 列表请求、分页和更新 | 请求参数由关键字、筛选和页码提供，删除或编辑使用业务 ID，不能用表格下标代替。 | 响应行用于页面渲染，分页信息由接口提供。 | 修改筛选条件时通常从第一页开始，旧请求结果需防止覆盖新筛选。 |
 
 ## 员工管理工程与迁移
 

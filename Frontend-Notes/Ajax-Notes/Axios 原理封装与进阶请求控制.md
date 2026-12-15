@@ -31,6 +31,12 @@ getJSON('/api/emps').then(console.log).catch(console.error)
 
 `resolve` 和 `reject` 由 Promise 执行器自动获得。resolve 传入的正文是 then 的参数。XHR 的 send 返回 undefined，不能直接 await send 获得响应。
 
+下游依赖上游结果时，从 then 回调返回值或返回 Promise。返回 Promise 时，后续回调等待其兑现或拒绝。包装 XHR 时以实际 HTTP 状态决定 resolve 或 reject，并处理网络错误、超时和取消。
+
+| 用法 | 参数、配置或条件 | 返回值或执行效果 | 使用要点 |
+| --- | --- | --- | --- |
+| `open(method, url, async?)`、`send(body?)` | method 为 HTTP 方法，url 为地址，第三个参数默认 true。GET 一般省略 body。 | open 和 send 不直接返回正文，结果通过 `load`、`error`、`timeout`、`abort` 等事件报告。 | load 也可能收到 4xx。先看 status，再读 response 或 responseText。请求头应在 open 后、send 前设置。 |
+
 ## myAxios 支持配置对象
 
 仿照 Axios 接收 `config`，用 method 决定请求方法，用 params 构造查询字符串，用 data 构造 JSON 请求体。以下是课程简易封装的加强版，只支持普通 JSON 请求。
@@ -100,6 +106,10 @@ axios.get('/api/emps', { signal: controller.signal, timeout: 5000 })
 // 用户点击取消时：controller.abort()
 ```
 
+| 用法 | 参数、配置或条件 | 返回值或执行效果 | 使用要点 |
+| --- | --- | --- | --- |
+| `new AbortController()`、`abort(reason?)` | 构造器不需要参数。将 signal 传给请求，reason 可省略。 | 返回控制器实例，abort 触发 signal 取消。 | 一次取消后的 signal 不可重用。重试前判断幂等性，并排除主动取消。 |
+
 ## 防止旧请求覆盖新结果（进阶补充）
 
 连续搜索时，新请求可能先返回。取消上一请求，同时使用递增序号判断响应是否属于最新一次请求。
@@ -146,6 +156,10 @@ async function upload(file) {
 
 上传传输完成不一定表示服务器业务处理完成，还应等待最终响应。
 
+| 用法 | 参数、配置或条件 | 返回值或执行效果 | 使用要点 |
+| --- | --- | --- | --- |
+| `onUploadProgress(event)` | 由 Axios 传入进度事件，loaded 表示已上传字节，total 可能无法取得。 | 回调更新界面，不决定上传是否成功。 | 仅有正数 total 时计算百分比。仍需处理最终 HTTP 和业务结果。 |
+
 ## Network 调试与故障定位
 
 在开发者工具 Network 查看 URL、Method、Status、Headers、Payload、Response 和 Timing。先定位地址与参数，再判断 HTTP 状态、业务码和响应结构。以下片段适用于浏览器控制台（需已引入 Axios）。
@@ -166,6 +180,8 @@ axios.get('/api/emps', { params: { name: '林 & 周' }, timeout: 5000 })
 | 200 但页面无数据 | 业务码、data 层级、渲染逻辑 |
 | 重复数据 | 重复提交、重复监听、后端幂等设计 |
 
+Network 的 Headers 区域提供方法、地址、状态和头部，Payload 显示查询串和请求体，Response 显示正文，Timing 用于区分排队、连接与响应等待。需要观察跳转之前的请求时保留日志。
+
 ## 请求重试原则（进阶补充）
 
 仅对适合重试的请求处理暂时性故障，限制重试次数。GET 一般可以有限重试；POST 新增等操作可能重复执行，不能无条件重试。以下为仅重试一次的 GET 示例，不处理 429 Retry-After 等复杂情况。
@@ -183,3 +199,5 @@ async function getWithRetry(url) {
 ```
 
 生产项目还需根据 Retry-After、请求取消、幂等键和接口规则决定重试。重试不应记录密码、Token 等敏感信息。
+
+重试前判断请求是否可以重复执行、失败原因能否通过重试恢复，并限定次数与间隔。读取类请求可在暂时网络错误后尝试，写入类操作需要依赖服务端幂等约定，避免产生两次提交。

@@ -18,6 +18,11 @@ axios.get('/v1_0/user/profile').then(result => console.log(result.data))
 
 请求默认配置可被单次请求覆盖。全局修改可能影响其他模块，不同服务宜使用独立实例。
 
+| 用法 | 参数、配置或条件 | 返回值或执行效果 | 使用要点 |
+| --- | --- | --- | --- |
+| `axios.create(config?)` | 传入实例级 baseURL、timeout、headers 等默认配置。 | 返回可重复调用的独立实例。 | 多个服务可用不同实例隔离配置。每次请求可按 Axios 合并规则覆盖实例默认值。 |
+| `axios(config)` | `url` 是接口地址，`method` 可省略并默认 GET。`baseURL` 用于前缀，`timeout` 用毫秒。 | 返回 Promise，成功时兑现 AxiosResponse。 | 相对 URL 默认拼接 baseURL，`params` 与 `data` 分别用于查询串和请求体。 |
+
 ## axios.create() 独立实例
 
 `axios.create(config?)` 返回一个新的 Axios 实例。它同样具有 get、post 等请求方法及自己的拦截器。
@@ -58,6 +63,8 @@ export function removeResponseHandler() {
 
 调用 readUsers 获得接口响应体，而非完整 AxiosResponse。handlerId 由 use 返回，用于取消注册。
 
+Axios 外层响应的 data 是响应正文。第二个 data 是部分接口定义的业务字段。请求层在拦截器中返回整个响应或正文中的一个固定层级，调用方根据这个约定读取数据。
+
 ## 请求拦截器
 
 `instance.interceptors.request.use(onFulfilled, onRejected?)` 注册拦截器，请求真正发送前处理配置对象。典型用途是统一添加 Token、设置公共请求头。必须返回 config，使请求链继续。
@@ -74,6 +81,10 @@ http.interceptors.request.use(config => {
 ```
 
 `config` 是 Axios 传入的请求配置，不是 HTTP 响应。Bearer 与 Token 之间留一个空格。localStorage 只是课程演示的凭据保存方式，不能防止 XSS 读取 Token。
+
+| 用法 | 参数、配置或条件 | 返回值或执行效果 | 使用要点 |
+| --- | --- | --- | --- |
+| `instance.interceptors.request.use(onFulfilled, onRejected?)` | 成功回调接收配置，错误回调接收配置阶段异常。 | 注册时返回拦截器 ID，调用 Eject 可移除。 | 处理完请求头后返回 config 或兑现 config 的 Promise。 |
 
 ## 响应拦截器
 
@@ -93,6 +104,10 @@ http.interceptors.response.use(response => {
 配置前：`const response = await http.get('/emps')`，使用 `response.data` 读正文。
 配置后：`const body = await http.get('/emps')`，body 已是正文。不能再无条件取一次 `.data`。
 
+| 用法 | 参数、配置或条件 | 返回值或执行效果 | 使用要点 |
+| --- | --- | --- | --- |
+| `instance.interceptors.response.use(onFulfilled, onRejected?)` / `eject(id)` | 成功回调接收响应，失败回调接收错误。`id` 来自 use。 | use 返回 ID，成功回调返回的值成为调用端的兑现值。 | 统一返回 response 或 response.data，调用端的类型要与契约一致。失败返回拒绝或抛错。 |
+
 ## 统一处理 401 与 403
 
 401 通常需要重新认证；403 表示服务器拒绝当前请求。权限由服务端验证。以下是独立实例的通用示例，对应黑马头条项目的登录失效处理思想。
@@ -111,6 +126,12 @@ http.interceptors.response.use(response => response.data, error => {
 
 以上与上一节响应拦截器是两种独立配置示例，不要重复注册两套提取正文的拦截器。登录接口本身的认证失败应按项目约定单独处理，防止重复跳转。黑马头条的登录页路径为 `../login/index.html`。
 
+401 通常表示请求缺少有效身份，可按应用规则重新认证。403 表示服务端拒绝访问当前操作。拦截器提示之后应保留错误传播，避免调用方把失败当成正常结果。
+
+| 用法 | 参数、配置或条件 | 返回值或执行效果 | 使用要点 |
+| --- | --- | --- | --- |
+| 认证与登录状态 | 请求头字段和令牌格式以服务端契约为准。令牌来自登录响应或会话初始化。 | 401 通常表示需要认证，403 表示服务器拒绝执行。 | 前端路由防护用于界面体验，真正的资源鉴权在服务器。日志应避免输出令牌。 |
+
 ## 错误继续传播
 
 拦截器错误回调若只打印错误并正常返回，会将 Promise 恢复为兑现状态。使用 throw 或 Promise.reject 保持拒绝，让页面捕获。
@@ -122,6 +143,8 @@ const id = http.interceptors.response.use(response => response, error => {
 })
 ```
 
+`try` 内捕获同步抛错及其中 await 的拒绝。catch 中取得异常值，可按状态提示后重新抛出，让上游继续处理。finally 执行恢复按钮或结束加载的收尾操作，避免在其中返回值覆盖原结果。
+
 ## 移除拦截器（进阶补充）
 
 `use()` 返回拦截器 ID；`eject(id)` 移除该注册项。避免在每次点击或组件重复挂载时注册相同拦截器。
@@ -130,6 +153,8 @@ const id = http.interceptors.response.use(response => response, error => {
 const interceptorId = http.interceptors.request.use(config => config)
 http.interceptors.request.eject(interceptorId)
 ```
+
+`interceptors.request.use(fn)` 或 response.use 返回拦截器 ID。用相同实例和同一类型的 `eject(id)` 移除。适合卸载组件绑定的拦截器，避免重复注册。
 
 ## 完整调用流程
 
