@@ -41,6 +41,21 @@ import axios from 'axios'
 axios.get('/api/emps').then(result => console.log(result.data))
 ```
 
+
+## 方法参数与语义
+
+`get(url, config)`、`delete(url, config)` 接收配置；`post(url, data, config)`、`put`、`patch` 将 `data` 放在第二个参数。若服务端明确需要 DELETE 请求体，用 `config.data`。
+
+GET 一般用于读取，PUT 一般表示完整替换，PATCH 表示局部更新。可否重试还取决于接口是否幂等和其实际定义。
+
+| API 或命令 | 返回或状态 | 用途 |
+| --- | --- | --- |
+| `get(url, config)` | `Promise<AxiosResponse>` | 查询资源，查询参数在 `config.params` |
+| `post(url, data, config)` | `Promise<AxiosResponse>` | 发送请求体 |
+| `put(url, data, config)` | `Promise<AxiosResponse>` | 通常用于完整更新 |
+| `patch(url, data, config)` | `Promise<AxiosResponse>` | 通常用于部分更新 |
+| `delete(url, config)` | `Promise<AxiosResponse>` | 删除资源，按接口契约设置必要参数 |
+
 ## axios(config) 基本语法
 
 `axios(config)` 接收配置对象并返回 Promise。`url` 是接口地址，`method` 是请求方法（默认 GET）。`config` 不是固定变量名，而是传给 Axios 的对象。

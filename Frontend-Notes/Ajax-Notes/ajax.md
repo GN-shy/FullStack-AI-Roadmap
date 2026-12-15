@@ -92,6 +92,13 @@ console.log('页面继续响应')
 
 `try` 中的 `return await response.json()` 会在解析失败时进入当前 `catch`。`return response.json()` 直接返回 Promise，后续拒绝沿调用链传播。
 
+
+## 原生 API 与请求库
+
+XHR 适合了解浏览器请求事件；Fetch 原生返回 `Response`，需显式检查 `ok` 并读取响应体；Axios 默认按 `validateStatus` 判断状态，并返回包含 `data`、`status` 和 `headers` 的对象。
+
+API 层固定参数与返回契约，UI 层分别处理加载、空数据、失败和成功，避免把网络失败显示成空列表。
+
 ## 浏览器请求客户端
 
 ### XMLHttpRequest 全流程

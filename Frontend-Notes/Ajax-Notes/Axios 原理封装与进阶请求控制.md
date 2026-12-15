@@ -67,6 +67,13 @@ myAxios({ url: 'http://hmajax.itheima.net/api/city', params: { pname: '辽宁省
 
 此函数直接 resolve 解析后的正文，真正的 Axios 默认返回包装后的响应对象。不可将 myAxios 当作生产环境完整替代品；它没有实现全部配置、上传类型、拦截器或完整响应结构。
 
+
+## 取消和进度
+
+`AbortController.signal` 传给 `config.signal`，`abort()` 触发取消。一次 controller 取消后应新建实例。前端可将主动取消与真实网络失败分别处理。
+
+`onUploadProgress` 的 `total` 可能缺失；只有 `total > 0` 时才计算百分比。上传进度完成指传输完成，业务是否成功仍看服务端响应。
+
 ## AbortController 取消请求（进阶补充）
 
 Axios 支持 `signal`。`AbortController` 是浏览器自带对象，`abort()` 发出取消信号。已经取消的 controller 不再复用。取消前端等待不代表后端回滚。

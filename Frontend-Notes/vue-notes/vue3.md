@@ -120,6 +120,13 @@ async function showEditor() {
 
 `editorOpen` 是布尔 Ref，`editorInput` 是绑定到可条件渲染输入框的模板 Ref。`?.` 在尚无节点时跳过调用。Vue 3.5+ 可用 `useTemplateRef('editorInput')`，早期 Vue 3 用同名 `ref(null)`。性能排查先看响应式范围、更新次数和列表规模，再考虑 `shallowRef`、虚拟列表或组件懒加载。
 
+
+## Vue 3 响应式与生态
+
+`ref` 支持原始值和对象，`reactive` 面向对象；`toRef` 保留单个属性的连接，`toRefs` 批量转换响应式对象，`unref` 返回 ref 内部值或原值。
+
+使用 Vue Router 4、Pinia 和 Vite 时区分导航、全局状态和资源构建。组件表单默认 `modelValue`／`update:modelValue`，宏能力随 Vue 小版本变化。
+
 ## 单文件组件、通信与组合逻辑
 
 ### SFC、Props、emits 与插槽

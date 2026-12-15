@@ -25,6 +25,31 @@ http.get('/emps').then(result => console.log(result.data))
 
 请求目标为 `/api/emps`。不要又写 `/api/emps` 导致前缀重复。默认绝对 URL 可以覆盖 baseURL，因此带认证的实例仅应使用可信接口地址。
 
+
+## 拦截器与返回契约
+
+`axios.create(config)` 返回独立实例。`interceptors.request.use(onFulfilled, onRejected)` 返回拦截器 ID，`eject(id)` 可解除注册。请求拦截器必须返回配置，响应拦截器返回的值决定调用方收到什么。
+
+错误分支返回 `Promise.reject(error)` 保持失败语义；若响应拦截器返回 `response.data`，调用方就不再读取一层 Axios `data`。
+
+```javascript
+// 依赖 axios；代码位于前端 ES 模块
+import axios from 'axios'
+const api = axios.create({ baseURL: '/api', timeout: 5000 })
+const handlerId = api.interceptors.response.use(
+  response => response.data,
+  error => Promise.reject(error)
+)
+export function readUsers() {
+  return api.get('/users')
+}
+export function removeResponseHandler() {
+  api.interceptors.response.eject(handlerId)
+}
+```
+
+调用 readUsers 获得接口响应体，而非完整 AxiosResponse。handlerId 由 use 返回，用于取消注册。
+
 ## 请求拦截器
 
 `instance.interceptors.request.use(onFulfilled, onRejected?)` 注册拦截器，请求真正发送前处理配置对象。典型用途是统一添加 Token、设置公共请求头。必须返回 config，使请求链继续。

@@ -101,6 +101,13 @@ export default {
 
 组件挂载和浏览器整页资源加载是不同事件。工程中可以先在 `data` 声明 `timer: null`，异步加载也要在销毁时清理。Vue 3 生命周期把 destroy 改为 unmount。
 
+
+## Vue 2 常用 API 边界
+
+`Vue.set`、`Vue.delete` 用于 Vue 2 对象属性变更，`vm.$nextTick` 等待 DOM 更新，`vm.$emit` 将事件向父组件传递。
+
+项目组合按 Vue 2、Vue Router 3、Vuex 3 阅读。组件 `v-model` 默认 value/input，生命周期销毁钩子为 beforeDestroy/destroyed。
+
 ## 组件化与通信
 
 ### 单文件组件、注册和 Props
