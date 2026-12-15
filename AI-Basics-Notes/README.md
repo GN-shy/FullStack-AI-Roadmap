@@ -6,7 +6,9 @@ AI 与大模型基础、API 接入以及前后端模型调用链路的学习目�
 
 ## 子目录
 
-- [AI 基本概念](AI-Fundamentals/)
-- [大语言模型基础](LLM-Fundamentals/)
-- [模型 API](Model-APIs/)
-- [基础 AI 应用](Basic-AI-Application/)
+| 目录 | 内容 |
+| --- | --- |
+| [AI 基本概念](AI-Fundamentals/) | 机器学习、深度学习、生成式 AI 和文本、嵌入、视觉、语音模型的基本用途。 |
+| [基础 AI 应用](Basic-AI-Application/) | 用 Vue 和 FastAPI 串联用户输入、模型调用和 SSE 流式输出。 |
+| [大语言模型基础](LLM-Fundamentals/) | Token、上下文窗口、消息角色、采样参数以及延迟和成本。 |
+| [模型 API](Model-APIs/) | 模型服务接入、结构化输出、鉴权、超时与重试，以及本地模型接口。 |

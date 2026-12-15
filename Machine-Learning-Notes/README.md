@@ -6,7 +6,9 @@
 
 ## 子目录
 
-- [数据与特征工程](Data-and-Features/)
-- [监督学习](Supervised-Learning/)
-- [无监督学习](Unsupervised-Learning/)
-- [模型评估](Evaluation/)
+| 目录 | 内容 |
+| --- | --- |
+| [数据与特征工程](Data-and-Features/) | 训练、验证与测试划分，特征预处理、Pipeline、交叉验证和数据泄漏检查。 |
+| [模型评估](Evaluation/) | 回归和分类指标、阈值、类别不平衡、过拟合及误差分析。 |
+| [监督学习](Supervised-Learning/) | 回归、分类、朴素贝叶斯、SVM、树模型、随机森林和梯度提升。 |
+| [无监督学习](Unsupervised-Learning/) | 距离度量、K-means 聚类和 PCA 降维。 |

@@ -6,7 +6,9 @@
 
 ## 子目录
 
-- [PyTorch](PyTorch/)
-- [神经网络](Neural-Networks/)
-- [自然语言处理](NLP/)
-- [Transformer](Transformer/)
+| 目录 | 内容 |
+| --- | --- |
+| [自然语言处理](NLP/) | 分词、文本特征、词向量、文本分类、词性标注和命名实体识别。 |
+| [神经网络](Neural-Networks/) | MLP、反向传播、正则化、CNN、RNN、LSTM、GRU 与 Seq2Seq。 |
+| [PyTorch](PyTorch/) | 张量、设备、数据加载、自动求导、训练与验证、模型保存。 |
+| [Transformer](Transformer/) | 子词分词、位置表示、注意力、掩码、残差和 BERT／GPT 架构。 |

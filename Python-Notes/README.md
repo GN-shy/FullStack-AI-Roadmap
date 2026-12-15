@@ -6,7 +6,9 @@ Python 基础、语言进阶与 FastAPI 服务开发的笔记目录。
 
 ## 子目录
 
-- [Python 基础](Python-Basics/)
-- [Python 进阶](Python-Advanced/)
-- [Python 服务开发基础](Service-Development/)
-- [FastAPI](FastAPI/)
+| 目录 | 内容 |
+| --- | --- |
+| [FastAPI](FastAPI/) | 路由、Pydantic 校验、依赖注入、数据库访问、接口测试与流式响应。 |
+| [Python 进阶](Python-Advanced/) | 面向对象、模块、包、异常、迭代器、装饰器、类型注解和正则表达式。 |
+| [Python 基础](Python-Basics/) | 虚拟环境、类型、流程控制、容器、函数、作用域和推导式。 |
+| [Python 服务开发基础](Service-Development/) | HTTP 客户端、JSON、环境变量、日志、pytest、异步与并发。 |
