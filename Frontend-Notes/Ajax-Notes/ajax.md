@@ -1,5 +1,7 @@
 # Ajax
 
+[文件结构、运行命令和结果](#完整运行示例)
+
 ## Ajax 基础
 
 ### 浏览器、页面和 Ajax
@@ -98,6 +100,9 @@ console.log('页面继续响应')
 XHR 适合了解浏览器请求事件；Fetch 原生返回 `Response`，需显式检查 `ok` 并读取响应体；Axios 默认按 `validateStatus` 判断状态，并返回包含 `data`、`status` 和 `headers` 的对象。
 
 API 层固定参数与返回契约，UI 层分别处理加载、空数据、失败和成功，避免把网络失败显示成空列表。
+
+
+`validateStatus(status)` 返回布尔值，决定某个 HTTP 状态是进入 Axios 的成功还是失败分支。它不校验响应体中的业务状态。
 
 ## 浏览器请求客户端
 
@@ -338,3 +343,68 @@ function change(i) {
   document.body.style.backgroundImage = `url('img/bg${i}.jpg')`
 }
 ```
+
+## 完整运行示例
+
+在空目录中保存两个文件，运行 `npm init -y`、`npm install axios@1`，最后运行 `node server.cjs`。浏览器打开 `http://127.0.0.1:3000`。
+
+文件位置：
+
+```text
+server.cjs
+index.html
+```
+
+### server.cjs
+
+```javascript
+const http = require('node:http')
+const fs = require('node:fs')
+const path = require('node:path')
+
+const names = ['Ada', 'Linus']
+http.createServer((req, res) => {
+  const url = new URL(req.url, 'http://localhost')
+  if (url.pathname === '/api/users') {
+    const prefix = url.searchParams.get('prefix') ?? ''
+    const users = names.filter(name => name.toLowerCase().startsWith(prefix.toLowerCase()))
+    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' })
+    res.end(JSON.stringify({ users }))
+    return
+  }
+  const file = url.pathname === '/' ? 'index.html'
+    : url.pathname === '/axios.js' ? 'node_modules/axios/dist/axios.min.js' : null
+  if (!file) return res.writeHead(404).end('Not found')
+  const mediaType = file.endsWith('.html') ? 'text/html; charset=utf-8' : 'text/javascript'
+  res.writeHead(200, { 'Content-Type': mediaType })
+  fs.createReadStream(path.join(__dirname, file)).pipe(res)
+}).listen(3000, '127.0.0.1')
+```
+
+### index.html
+
+```html
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>请求练习</title>
+<button id="load" type="button">查询</button>
+<p id="result" aria-live="polite"></p>
+<script src="/axios.js"></script>
+<script>
+  const result = document.querySelector('#result')
+  document.querySelector('#load').addEventListener('click', async () => {
+    try {
+      const response = await axios.get('/api/users', { params: { prefix: 'A' } })
+      result.textContent = response.data.users.join(', ')
+    } catch (error) {
+      result.textContent = '请求失败：' + error.message
+    }
+  })
+</script>
+</html>
+```
+
+`params` 来自页面传给 Axios 的配置对象，由 Axios 编入 URL。`response.data` 是 Axios 解析后的响应体，`users` 是服务器返回的 JSON 属性。页面和接口通过同一地址访问。
+
+**运行结果**　点击查询，页面显示 `Ada`。Network 面板里的请求 URL 是 `/api/users?prefix=A`，响应 JSON 是 `{"users":["Ada"]}`。

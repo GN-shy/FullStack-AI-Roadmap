@@ -1,5 +1,7 @@
 # Vue 3
 
+[文件结构、运行命令和结果](#完整运行示例)
+
 ## 从静态页面到数据驱动
 
 ### Vue、应用实例与 Options API
@@ -126,6 +128,9 @@ async function showEditor() {
 `ref` 支持原始值和对象，`reactive` 面向对象；`toRef` 保留单个属性的连接，`toRefs` 批量转换响应式对象，`unref` 返回 ref 内部值或原值。
 
 使用 Vue Router 4、Pinia 和 Vite 时区分导航、全局状态和资源构建。组件表单默认 `modelValue`／`update:modelValue`，宏能力随 Vue 小版本变化。
+
+
+Vue 3 默认组件模型传入 `modelValue`，以 `update:modelValue` 发出变更。Vue 3.4+ 的 defineModel 将这一协议包装成可读写的引用。
 
 ## 单文件组件、通信与组合逻辑
 
@@ -366,3 +371,64 @@ npm run build
 ### Vue 2 工程迁移
 
 迁移项包括 `new Vue`、全局插件、`.sync` / `v-model`、过滤器、Event Bus、插槽、根节点、卸载钩子、路由和 UI。Vue Router 4 使用 `createRouter({ history })`。Pinia 的 action 可直接更新状态。Element Plus 组件需要核对属性与事件。先保留 Options API 完成兼容迁移，Composition API 重构可单独进行。响应式回归包括 Vue 2 新增属性与数组索引修改、Vue 3 解构后响应性丢失。
+
+## 完整运行示例
+
+使用 Node.js 22.12 或更新版本。在空目录运行 `npm init -y`、`npm install vue@3.5` 和 `npm install -D vite@7 @vitejs/plugin-vue@6`。按路径保存文件，运行 `npx vite` 做开发验证，运行 `npx vite build` 生成产物，再运行 `npx vite preview` 检查构建结果。
+
+文件位置：
+
+```text
+index.html
+vite.config.mjs
+src/main.js
+src/App.vue
+```
+
+### index.html
+
+```html
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>Vue 3 计数器</title>
+<div id="app"></div>
+<script type="module" src="/src/main.js"></script>
+</html>
+```
+
+### vite.config.mjs
+
+```javascript
+import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
+
+export default defineConfig({ plugins: [vue()] })
+```
+
+### src/main.js
+
+```javascript
+import { createApp } from 'vue'
+import App from './App.vue'
+
+createApp(App).mount('#app')
+```
+
+### src/App.vue
+
+```vue
+<script setup>
+import { ref } from 'vue'
+const count = ref(0)
+function increment() { count.value += 1 }
+</script>
+
+<template>
+  <button type="button" @click="increment">计数：{{ count }}</button>
+</template>
+```
+
+`createApp` 创建应用并挂载根组件。`ref` 的值在脚本中用 `.value` 修改，模板里会自动解包。Vite 的 Vue 插件负责把单文件组件编译进产物。
+
+**运行结果**　开发页和预览页均能点击计数按钮，`dist/` 内有 `index.html` 和打包后的 JavaScript。

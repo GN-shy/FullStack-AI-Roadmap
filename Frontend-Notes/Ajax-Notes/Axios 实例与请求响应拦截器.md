@@ -1,8 +1,13 @@
 # Axios 实例与请求响应拦截器
 
+相应运行环境与入口见[浏览器请求与同源服务示例](ajax.md#完整运行示例)。
+
 ## 公共配置 defaults
 
 一个项目往往有多个接口，共用服务器地址、超时及认证配置。`axios.defaults` 修改默认配置，后续全局 axios 请求使用这些默认值。黑马头条项目统一使用 baseURL。
+
+
+GET／DELETE 的第二个实参是请求配置。查询字段写 `config.params`；只有接口要求 DELETE 请求体时才用 `config.data`。返回 Promise，兑现值通常是 AxiosResponse。
 
 ```js
 import axios from 'axios'
@@ -25,6 +30,9 @@ http.get('/emps').then(result => console.log(result.data))
 
 请求目标为 `/api/emps`。不要又写 `/api/emps` 导致前缀重复。默认绝对 URL 可以覆盖 baseURL，因此带认证的实例仅应使用可信接口地址。
 
+
+
+`axios.create(config)` 返回独立实例。`baseURL` 用于相对请求路径，`timeout` 以毫秒计；未被此实例发出的调用不会使用其配置或拦截器。
 
 ## 拦截器与返回契约
 
@@ -54,6 +62,9 @@ export function removeResponseHandler() {
 
 `instance.interceptors.request.use(onFulfilled, onRejected?)` 注册拦截器，请求真正发送前处理配置对象。典型用途是统一添加 Token、设置公共请求头。必须返回 config，使请求链继续。
 
+
+请求拦截器接收即将发送的配置，添加请求头后要返回配置。拦截器注册时返回 ID，可以用 `eject(id)` 解绑。
+
 ```js
 http.interceptors.request.use(config => {
   const token = localStorage.getItem('token')
@@ -67,6 +78,9 @@ http.interceptors.request.use(config => {
 ## 响应拦截器
 
 `instance.interceptors.response.use(onFulfilled, onRejected?)` 注册响应拦截器。默认 HTTP 2xx 进入成功回调，其他状态或网络异常进入错误处理链。可统一提取正文或保持完整响应。
+
+
+响应拦截器的返回值成为调用端拿到的值。返回 `response.data` 后调用端不再多取一次 `data`；错误分支需 `throw` 或 `Promise.reject` 才会保留失败状态。
 
 ```js
 http.interceptors.response.use(response => {
@@ -120,6 +134,9 @@ http.interceptors.request.eject(interceptorId)
 ## 完整调用流程
 
 页面调用接口函数 → 合并实例默认配置与单次配置 → 请求拦截器 → 发送 HTTP 请求 → 接收响应并转换 → 响应拦截器 → 页面 then/await 或 catch。以下使用一个全新的独立实例演示：
+
+
+`then` 返回新的 Promise。回调返回普通值时传给下一步，返回 Promise 时等待它，抛出异常时进入拒绝分支。
 
 ```js
 const client = axios.create({ baseURL: '/api', timeout: 5000 })

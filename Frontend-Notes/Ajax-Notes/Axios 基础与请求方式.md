@@ -1,5 +1,7 @@
 # Axios 基础与请求方式
 
+相应运行环境与入口见[浏览器请求与同源服务示例](ajax.md#完整运行示例)。
+
 ## Axios 概念
 
 Axios 是基于 Promise 的第三方 HTTP 请求库，用于向服务器发送请求、获取响应。浏览器中的 Ajax 是异步交互方式，Axios 是实现这种方式的工具之一。Axios 还可在 Node.js 中使用。它不是 JavaScript 自带函数，也不是后端框架。
@@ -15,6 +17,9 @@ axios({ url: '/api/emps', method: 'GET' })
 ## 引入 Axios
 
 普通 HTML 可以使用本地脚本（需提前下载 Axios 浏览器分发文件），也可以使用 CDN。先加载库，再调用 axios。
+
+
+GET／DELETE 的第二个实参是请求配置。查询字段写 `config.params`；只有接口要求 DELETE 请求体时才用 `config.data`。返回 Promise，兑现值通常是 AxiosResponse。
 
 ```html
 <button id="btnGet" type="button">查询员工</button>
@@ -60,6 +65,9 @@ GET 一般用于读取，PUT 一般表示完整替换，PATCH 表示局部更新
 
 `axios(config)` 接收配置对象并返回 Promise。`url` 是接口地址，`method` 是请求方法（默认 GET）。`config` 不是固定变量名，而是传给 Axios 的对象。
 
+
+`then` 返回新的 Promise。回调返回普通值时传给下一步，返回 Promise 时等待它，抛出异常时进入拒绝分支。
+
 ```js
 axios({
   url: 'http://hmajax.itheima.net/api/province',
@@ -86,6 +94,9 @@ axios.get('http://hmajax.itheima.net/api/city', {
 ## POST 提交数据
 
 `axios.post(url, data?, config?)`：第二个参数是请求体，第三个参数是配置。普通对象一般会自动转为 JSON。
+
+
+POST／PUT／PATCH 的第二个实参是 `data`，第三个是配置。根据接口契约选择完整替换或局部更新。成功时从响应对象的 `data` 读取接口正文。
 
 ```js
 axios.post('/api/emps', {

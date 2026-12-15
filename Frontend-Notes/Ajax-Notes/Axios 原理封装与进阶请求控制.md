@@ -1,8 +1,13 @@
 # Axios 原理封装与进阶请求控制
 
+相应运行环境与入口见[浏览器请求与同源服务示例](ajax.md#完整运行示例)。
+
 ## XHR 与 Promise 的关系
 
 浏览器原生 XMLHttpRequest 通过 open、send 与事件回调进行请求。Promise 可以把回调形式转换为统一的成功与失败处理。Axios 的实际实现远比下面的教学模拟复杂，还包含适配器、配置、拦截器等。
+
+
+`open(method,url)` 初始化请求，`send(body)` 发出请求。`load` 代表收到完整响应，404 也可能触发；按 `status` 判断 HTTP 成功，并处理网络错误和超时。
 
 ```js
 function getJSON(url) {
@@ -74,9 +79,15 @@ myAxios({ url: 'http://hmajax.itheima.net/api/city', params: { pname: '辽宁省
 
 `onUploadProgress` 的 `total` 可能缺失；只有 `total > 0` 时才计算百分比。上传进度完成指传输完成，业务是否成功仍看服务端响应。
 
+
+`new AbortController()` 生成 `signal`，发请求时传入 signal，取消时调用 `abort()`。同一个已取消的 signal 不能复用给下次请求。
+
 ## AbortController 取消请求（进阶补充）
 
 Axios 支持 `signal`。`AbortController` 是浏览器自带对象，`abort()` 发出取消信号。已经取消的 controller 不再复用。取消前端等待不代表后端回滚。
+
+
+GET／DELETE 的第二个实参是请求配置。查询字段写 `config.params`；只有接口要求 DELETE 请求体时才用 `config.data`。返回 Promise，兑现值通常是 AxiosResponse。
 
 ```js
 const controller = new AbortController()
@@ -92,6 +103,9 @@ axios.get('/api/emps', { signal: controller.signal, timeout: 5000 })
 ## 防止旧请求覆盖新结果（进阶补充）
 
 连续搜索时，新请求可能先返回。取消上一请求，同时使用递增序号判断响应是否属于最新一次请求。
+
+
+`await` 暂停当前 async 函数的后续执行。上一步失败时会抛到相应的 `catch`；没有依赖关系的请求可以一起发出后再等待。
 
 ```js
 let controller
@@ -114,6 +128,9 @@ async function search(name) {
 ## 上传进度（进阶补充）
 
 `onUploadProgress` 接收进度事件，实际触发频率和字段取决于运行环境。若无法确定总大小，不应直接计算百分比。
+
+
+POST／PUT／PATCH 的第二个实参是 `data`，第三个是配置。根据接口契约选择完整替换或局部更新。成功时从响应对象的 `data` 读取接口正文。
 
 ```js
 async function upload(file) {

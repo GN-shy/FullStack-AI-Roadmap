@@ -1,5 +1,7 @@
 # Vue 2
 
+[文件结构、运行命令和结果](#完整运行示例)
+
 ## Vue 实例与模板
 
 ### Vue 2、版本与启动
@@ -107,6 +109,9 @@ export default {
 `Vue.set`、`Vue.delete` 用于 Vue 2 对象属性变更，`vm.$nextTick` 等待 DOM 更新，`vm.$emit` 将事件向父组件传递。
 
 项目组合按 Vue 2、Vue Router 3、Vuex 3 阅读。组件 `v-model` 默认 value/input，生命周期销毁钩子为 beforeDestroy/destroyed。
+
+
+Vue 2 原生控件由 v-model 协调值和事件；自定义组件默认使用 `value` 与 `input`。`.sync` 的更新通过 `update:属性名` 事件传给父组件。
 
 ## 组件化与通信
 
@@ -290,3 +295,34 @@ npm run build
 | UI 组件 | Element UI 2 | Element Plus，逐项查看改名、插槽和交互差异 |
 
 迁移从锁定旧版本和回归用例开始，核对第三方库兼容性后再更新入口、组件通信、路由和组件库。改完回归登录、筛选、分页和保存。`@vue/compat` 可在兼容阶段暴露警告，清理完迁移项后移除。Vue 3 支持 Options API，改写 Composition API 可以单独完成。
+
+## 完整运行示例
+
+在空目录运行 `npm init -y`、`npm install vue@2.7.16`，创建 `index.html` 后用浏览器打开。
+
+### index.html
+
+```html
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>Vue 2 计数器</title>
+<div id="app">
+  <button type="button" @click="increment">计数：{{ count }}</button>
+</div>
+<script src="./node_modules/vue/dist/vue.js"></script>
+<script>
+  new Vue({
+    el: '#app',
+    data: { count: 0 },
+    methods: {
+      increment() { this.count += 1 }
+    }
+  })
+</script>
+</html>
+```
+
+`el` 指向挂载元素，`data.count` 是模板读取的响应式值，`@click` 调用 `methods.increment`。这里使用包含模板编译器的 Vue 2 浏览器构建。
+
+**运行结果**　按钮从 `计数：0` 开始，每点击一次加 1。
