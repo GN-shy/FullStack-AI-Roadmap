@@ -18,12 +18,12 @@ Frontend · Java Full Stack · Python · AI Applications · Model Development
 
 ## 🎯 Learning Roadmap | 学习路线
 
-| 阶段 | 学习顺序 |
-| --- | --- |
-| **01–04 前端与 Java 全栈** | HTML、CSS、JavaScript、TypeScript、Vue → Java SE、MySQL → Spring Boot 与前后端联调 |
-| **05–06 Python 与 AI 入门** | Python、FastAPI → 模型 API、结构化输出与流式响应 |
-| **07–08 AI Agent 与 AI 全栈** | 工具调用、MCP 与 Agent → Coze、Dify 工作流 → LangChain、LangGraph、RAG → AI 应用交付 |
-| **09–13 算法与模型开发** | 数据与数学、数据结构与算法 → 机器学习、PyTorch、NLP、Transformer → 训练、微调与推理部署 → 多模态与进阶方向 |
+| 阶段 | 学习顺序 | 笔记目录 |
+| --- | --- | --- |
+| **01–04 前端与 Java 全栈** | HTML、CSS、JavaScript、TypeScript、Vue → Java SE、MySQL → Spring Boot 与前后端联调 | [前端](Frontend-NOTES/) · [Java SE](java/) · [MySQL](MySQL/) · [Java 后端](Java-Backend-NOTES/) |
+| **05–06 Python 与 AI 入门** | Python、FastAPI → 模型 API、结构化输出与流式响应 | [Python 与 FastAPI](Python-FastAPI-NOTES/) · [AI 入门](AI-Basics-NOTES/) |
+| **07–08 AI Agent 与 AI 全栈** | 工具调用、MCP 与 Agent → Coze、Dify 工作流 → LangChain、LangGraph、RAG → AI 应用交付 | [AI Agent](AI-Agent-NOTES/) · [AI 全栈](AI-FullStack-NOTES/) |
+| **09–13 算法与模型开发** | 数据与数学、数据结构与算法 → 机器学习、PyTorch、NLP、Transformer → 训练、微调与推理部署 → 多模态与进阶方向 | [数据、算法与数学](Data-Algorithms-NOTES/) · [机器学习](Machine-Learning-NOTES/) · [深度学习与 NLP](Deep-Learning-NLP-NOTES/) · [大模型开发](LLM-Development-NOTES/) · [多模态与进阶](AI-Advanced-NOTES/) |
 
 <a name="notes"></a>
 
@@ -37,8 +37,6 @@ Frontend · Java Full Stack · Python · AI Applications · Model Development
 | 前端工程化 | [Git 分支管理与合并冲突](Frontend-NOTES/Git/3.%20%E5%88%86%E6%94%AF%E7%AE%A1%E7%90%86%E4%B8%8E%E5%90%88%E5%B9%B6%E5%86%B2%E7%AA%81.md) | [Git](Frontend-NOTES/Git) · [Node.js](Frontend-NOTES/Node.js) · [Webpack](Frontend-NOTES/WebPack) |
 | Java SE | [集合](java/31.%E9%9B%86%E5%90%88.md) · [多线程](java/36.%E5%A4%9A%E7%BA%BF%E7%A8%8B.md) | [Java SE](java) |
 | MySQL | [多表查询](MySQL/%E5%A4%9A%E8%A1%A8%E6%9F%A5%E8%AF%A2.md) · [事务](MySQL/%E4%BA%8B%E5%8A%A1.md) | [MySQL](MySQL) |
-
-Java 后端入口见 [Java 后端笔记目录](Java-Backend-NOTES)。
 
 <a name="practice"></a>
 
