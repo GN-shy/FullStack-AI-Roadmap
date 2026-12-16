@@ -7,7 +7,10 @@
 一个项目往往有多个接口，共用服务器地址、超时及认证配置。`axios.defaults` 修改默认配置，后续全局 axios 请求使用这些默认值。黑马头条项目统一使用 baseURL。
 
 
-GET／DELETE 的第二个实参是请求配置。查询字段写 `config.params`；只有接口要求 DELETE 请求体时才用 `config.data`。返回 Promise，兑现值通常是 AxiosResponse。
+
+`axios.create(config?)` 返回独立的请求实例。通常把 `baseURL` 和 `timeout` 放在这里，随后通过该实例的方法发送请求。
+
+`url` 是接口地址。`method` 默认是 GET。`params` 写入查询串，`data` 用作请求体。
 
 ```js
 import axios from 'axios'
@@ -18,10 +21,6 @@ axios.get('/v1_0/user/profile').then(result => console.log(result.data))
 
 请求默认配置可被单次请求覆盖。全局修改可能影响其他模块，不同服务宜使用独立实例。
 
-| 用法 | 参数、配置或条件 | 返回值或执行效果 | 使用要点 |
-| --- | --- | --- | --- |
-| `axios.create(config?)` | 传入实例级 baseURL、timeout、headers 等默认配置。 | 返回可重复调用的独立实例。 | 多个服务可用不同实例隔离配置。每次请求可按 Axios 合并规则覆盖实例默认值。 |
-| `axios(config)` | `url` 是接口地址，`method` 可省略并默认 GET。`baseURL` 用于前缀，`timeout` 用毫秒。 | 返回 Promise，成功时兑现 AxiosResponse。 | 相对 URL 默认拼接 baseURL，`params` 与 `data` 分别用于查询串和请求体。 |
 
 ## axios.create() 独立实例
 
@@ -70,7 +69,6 @@ Axios 外层响应的 data 是响应正文。第二个 data 是部分接口定�
 `instance.interceptors.request.use(onFulfilled, onRejected?)` 注册拦截器，请求真正发送前处理配置对象。典型用途是统一添加 Token、设置公共请求头。必须返回 config，使请求链继续。
 
 
-请求拦截器接收即将发送的配置，添加请求头后要返回配置。拦截器注册时返回 ID，可以用 `eject(id)` 解绑。
 
 ```js
 http.interceptors.request.use(config => {
@@ -82,16 +80,14 @@ http.interceptors.request.use(config => {
 
 `config` 是 Axios 传入的请求配置，不是 HTTP 响应。Bearer 与 Token 之间留一个空格。localStorage 只是课程演示的凭据保存方式，不能防止 XSS 读取 Token。
 
-| 用法 | 参数、配置或条件 | 返回值或执行效果 | 使用要点 |
-| --- | --- | --- | --- |
-| `instance.interceptors.request.use(onFulfilled, onRejected?)` | 成功回调接收配置，错误回调接收配置阶段异常。 | 注册时返回拦截器 ID，调用 Eject 可移除。 | 处理完请求头后返回 config 或兑现 config 的 Promise。 |
 
 ## 响应拦截器
 
 `instance.interceptors.response.use(onFulfilled, onRejected?)` 注册响应拦截器。默认 HTTP 2xx 进入成功回调，其他状态或网络异常进入错误处理链。可统一提取正文或保持完整响应。
 
 
-响应拦截器的返回值成为调用端拿到的值。返回 `response.data` 后调用端不再多取一次 `data`；错误分支需 `throw` 或 `Promise.reject` 才会保留失败状态。
+
+响应拦截器返回什么，调用方就收到什么。错误回调要抛出错误或返回拒绝的 Promise，调用方才能进入 `catch`。
 
 ```js
 http.interceptors.response.use(response => {
@@ -104,9 +100,6 @@ http.interceptors.response.use(response => {
 配置前：`const response = await http.get('/emps')`，使用 `response.data` 读正文。
 配置后：`const body = await http.get('/emps')`，body 已是正文。不能再无条件取一次 `.data`。
 
-| 用法 | 参数、配置或条件 | 返回值或执行效果 | 使用要点 |
-| --- | --- | --- | --- |
-| `instance.interceptors.response.use(onFulfilled, onRejected?)` / `eject(id)` | 成功回调接收响应，失败回调接收错误。`id` 来自 use。 | use 返回 ID，成功回调返回的值成为调用端的兑现值。 | 统一返回 response 或 response.data，调用端的类型要与契约一致。失败返回拒绝或抛错。 |
 
 ## 统一处理 401 与 403
 
@@ -128,9 +121,6 @@ http.interceptors.response.use(response => response.data, error => {
 
 401 通常表示请求缺少有效身份，可按应用规则重新认证。403 表示服务端拒绝访问当前操作。拦截器提示之后应保留错误传播，避免调用方把失败当成正常结果。
 
-| 用法 | 参数、配置或条件 | 返回值或执行效果 | 使用要点 |
-| --- | --- | --- | --- |
-| 认证与登录状态 | 请求头字段和令牌格式以服务端契约为准。令牌来自登录响应或会话初始化。 | 401 通常表示需要认证，403 表示服务器拒绝执行。 | 前端路由防护用于界面体验，真正的资源鉴权在服务器。日志应避免输出令牌。 |
 
 ## 错误继续传播
 

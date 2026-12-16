@@ -7,7 +7,8 @@
 浏览器原生 XMLHttpRequest 通过 open、send 与事件回调进行请求。Promise 可以把回调形式转换为统一的成功与失败处理。Axios 的实际实现远比下面的教学模拟复杂，还包含适配器、配置、拦截器等。
 
 
-`open(method,url)` 初始化请求，`send(body)` 发出请求。`load` 代表收到完整响应，404 也可能触发；按 `status` 判断 HTTP 成功，并处理网络错误和超时。
+
+先用 `open(method, url)` 配置请求，再用 `send(body?)` 发送。收到响应时读取 `status` 判断是否成功，响应正文从 `response` 或 `responseText` 取。
 
 ```js
 function getJSON(url) {
@@ -33,9 +34,6 @@ getJSON('/api/emps').then(console.log).catch(console.error)
 
 下游依赖上游结果时，从 then 回调返回值或返回 Promise。返回 Promise 时，后续回调等待其兑现或拒绝。包装 XHR 时以实际 HTTP 状态决定 resolve 或 reject，并处理网络错误、超时和取消。
 
-| 用法 | 参数、配置或条件 | 返回值或执行效果 | 使用要点 |
-| --- | --- | --- | --- |
-| `open(method, url, async?)`、`send(body?)` | method 为 HTTP 方法，url 为地址，第三个参数默认 true。GET 一般省略 body。 | open 和 send 不直接返回正文，结果通过 `load`、`error`、`timeout`、`abort` 等事件报告。 | load 也可能收到 4xx。先看 status，再读 response 或 responseText。请求头应在 open 后、send 前设置。 |
 
 ## myAxios 支持配置对象
 
@@ -93,7 +91,6 @@ myAxios({ url: 'http://hmajax.itheima.net/api/city', params: { pname: '辽宁省
 Axios 支持 `signal`。`AbortController` 是浏览器自带对象，`abort()` 发出取消信号。已经取消的 controller 不再复用。取消前端等待不代表后端回滚。
 
 
-GET／DELETE 的第二个实参是请求配置。查询字段写 `config.params`；只有接口要求 DELETE 请求体时才用 `config.data`。返回 Promise，兑现值通常是 AxiosResponse。
 
 ```js
 const controller = new AbortController()
@@ -106,9 +103,6 @@ axios.get('/api/emps', { signal: controller.signal, timeout: 5000 })
 // 用户点击取消时：controller.abort()
 ```
 
-| 用法 | 参数、配置或条件 | 返回值或执行效果 | 使用要点 |
-| --- | --- | --- | --- |
-| `new AbortController()`、`abort(reason?)` | 构造器不需要参数。将 signal 传给请求，reason 可省略。 | 返回控制器实例，abort 触发 signal 取消。 | 一次取消后的 signal 不可重用。重试前判断幂等性，并排除主动取消。 |
 
 ## 防止旧请求覆盖新结果（进阶补充）
 
@@ -140,7 +134,8 @@ async function search(name) {
 `onUploadProgress` 接收进度事件，实际触发频率和字段取决于运行环境。若无法确定总大小，不应直接计算百分比。
 
 
-POST／PUT／PATCH 的第二个实参是 `data`，第三个是配置。根据接口契约选择完整替换或局部更新。成功时从响应对象的 `data` 读取接口正文。
+
+上传进度回调收到已上传的 `loaded` 和可能提供的 `total`。已知总量时可算百分比。上传完成后还要等接口确认结果。
 
 ```js
 async function upload(file) {
@@ -156,9 +151,6 @@ async function upload(file) {
 
 上传传输完成不一定表示服务器业务处理完成，还应等待最终响应。
 
-| 用法 | 参数、配置或条件 | 返回值或执行效果 | 使用要点 |
-| --- | --- | --- | --- |
-| `onUploadProgress(event)` | 由 Axios 传入进度事件，loaded 表示已上传字节，total 可能无法取得。 | 回调更新界面，不决定上传是否成功。 | 仅有正数 total 时计算百分比。仍需处理最终 HTTP 和业务结果。 |
 
 ## Network 调试与故障定位
 
@@ -180,7 +172,6 @@ axios.get('/api/emps', { params: { name: '林 & 周' }, timeout: 5000 })
 | 200 但页面无数据 | 业务码、data 层级、渲染逻辑 |
 | 重复数据 | 重复提交、重复监听、后端幂等设计 |
 
-Network 的 Headers 区域提供方法、地址、状态和头部，Payload 显示查询串和请求体，Response 显示正文，Timing 用于区分排队、连接与响应等待。需要观察跳转之前的请求时保留日志。
 
 ## 请求重试原则（进阶补充）
 

@@ -96,9 +96,6 @@ console.log('页面继续响应')
 
 `try` 中的 `return await response.json()` 会在解析失败时进入当前 `catch`。`return response.json()` 直接返回 Promise，后续拒绝沿调用链传播。
 
-| 用法 | 参数、配置或条件 | 返回值或执行效果 | 使用要点 |
-| --- | --- | --- | --- |
-| `async function` 与 `await expression` | async 函数接收普通函数参数，await 等待其右侧的值或 Promise。 | 调用 async 函数立即得到 Promise，return 兑现结果，抛错或 await 到拒绝时拒绝。 | 前后请求有依赖时按序 await，彼此独立时先启动再批量等待。 |
 
 
 ## 原生 API 与请求库
@@ -112,9 +109,8 @@ API 层固定参数与返回契约，UI 层分别处理加载、空数据、失�
 
 ## 浏览器请求客户端
 
-| 用法 | 参数、配置或条件 | 返回值或执行效果 | 使用要点 |
-| --- | --- | --- | --- |
-| 请求方式选择 | 浏览器 Ajax 局部更新 | Fetch 返回 Response，XMLHttpRequest 通过事件通知，Axios 返回含 data、status 与 headers 的 Promise 结果。 | 页面需要局部刷新时发请求，再将解析后的数据更新到视图。请求完成与业务成功需要分别判断。 |
+Axios 发出请求后立即返回 Promise。成功后从 `response.data` 读取接口正文，HTTP 状态码在 `response.status` 中。
+
 
 ### XMLHttpRequest 全流程
 
@@ -147,9 +143,6 @@ function xhrJson(url, { method = 'GET', data, timeout = 4000 } = {}) {
 
 使用 `readystatechange` 时先判断 `xhr.readyState === XMLHttpRequest.DONE`，再处理 HTTP 状态。也可分别使用 `load`、`error`、`timeout`、`abort` 处理传输完成、网络错误、超时和取消。
 
-| 用法 | 参数、配置或条件 | 返回值或执行效果 | 使用要点 |
-| --- | --- | --- | --- |
-| `open(method, url, async?)`、`send(body?)` | method 为 HTTP 方法，url 为地址，第三个参数默认 true。GET 一般省略 body。 | open 和 send 不直接返回正文，结果通过 `load`、`error`、`timeout`、`abort` 等事件报告。 | load 也可能收到 4xx。先看 status，再读 response 或 responseText。请求头应在 open 后、send 前设置。 |
 
 ### Fetch、响应体、取消与文件
 
@@ -179,9 +172,6 @@ getEmployees('林 & 周', controller.signal).then(console.log).catch(console.err
 
 Fetch 处理 404 时先检查 `response.ok` 并记录 HTTP 状态。直接解析 404 正文可能只得到 HTML 的 JSON 解析异常，掩盖原来的 HTTP 错误。
 
-| 用法 | 参数、配置或条件 | 返回值或执行效果 | 使用要点 |
-| --- | --- | --- | --- |
-| `fetch(input, options?)` | `input` 是 URL 或 Request。常用 options 有 method、headers、body、signal。 | 返回 Promise<Response>。`response.json()` 另返回正文解析的 Promise。 | 先判断 `response.ok` 和状态，再选择读取正文的方式。响应体通常只能读一次。 |
 
 ### Axios 的配置、别名与响应结构
 
@@ -212,9 +202,6 @@ axios({
 
 `axios.delete('/api/emps/1', { params: { dryRun: true } })` 将 `dryRun=true` 加入 URL。预演删除是否有效由该接口定义。
 
-| 用法 | 参数、配置或条件 | 返回值或执行效果 | 使用要点 |
-| --- | --- | --- | --- |
-| Axios 响应与错误分支 | 成功对象含 data、status、headers 与 config。错误对象可能含 response 或 request。 | 默认非 2xx 进入 Axios 拒绝分支，可用 `validateStatus(status)` 改变。 | response 表示收到 HTTP 响应，request 可能表示未得到响应。业务失败仍需从正文判断。 |
 
 ## 接口封装与项目
 
@@ -235,9 +222,6 @@ Access-Control-Request-Headers: authorization,content-type
 
 `Access-Control-Allow-Origin: http://localhost:5173` 只允许该来源。页面地址为 `http://127.0.0.1:5173` 时，需要后端允许对应来源、统一主机名，或通过开发代理使用同源地址。
 
-| 用法 | 参数、配置或条件 | 返回值或执行效果 | 使用要点 |
-| --- | --- | --- | --- |
-| 同源与跨域请求 | 协议、主机、端口共同决定源。服务端在响应头声明允许的源、请求头和凭据策略。 | 浏览器按策略允许读取响应，必要时先发 OPTIONS 预检。 | 携带凭据时不能用通配符源。开发代理把浏览器请求转发给后端，生产环境需对应部署。 |
 
 ### 错误分层、接口封装与重试
 
@@ -283,9 +267,6 @@ async function listEmployees(filters, signal) {
 
 401 通常表示缺少有效凭据，需要重新认证或刷新令牌。403 通常表示当前身份无权执行操作，可保留会话并显示权限不足。
 
-| 用法 | 参数、配置或条件 | 返回值或执行效果 | 使用要点 |
-| --- | --- | --- | --- |
-| 认证与登录状态 | 请求头字段和令牌格式以服务端契约为准。令牌来自登录响应或会话初始化。 | 401 通常表示需要认证，403 表示服务器拒绝执行。 | 前端路由防护用于界面体验，真正的资源鉴权在服务器。日志应避免输出令牌。 |
 
 ### 员工接口工作台
 
