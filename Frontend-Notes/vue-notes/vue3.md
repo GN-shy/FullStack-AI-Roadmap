@@ -70,7 +70,6 @@ onMounted(() => { console.log('组件已挂载') })
 
 用 Options API 实现同一按钮时，把 `count` 放 `data()`，`increment()` 放 `methods` 并写 `this.count++`，把 `onMounted` 内部逻辑移到 `mounted()`。`<script setup>` 每个组件实例执行一次，模块中共享的状态可显式放在外部模块。默认组件对父组件的模板 ref 不暴露内部绑定，必要时用 `defineExpose` 提供少量公共方法。
 
-
 ### ref、reactive 与解包规则
 
 `ref(value)` 返回 Ref，JavaScript 中用 `.value` 读写；对象会做深层响应式转换。模板对顶层 Ref 自动解包。`reactive(target)` 需要对象或数组，返回 Proxy。原对象引用与代理不同，后续从代理访问。直接解构一份基本类型值只得到当时的值。`toRef(object, key)` 返回连接属性的 Ref，`toRefs(object)` 把当前可枚举属性转换为 Ref 集合。
@@ -86,7 +85,6 @@ Object.assign(filters, { name: '', gender: '', job: '' })
 ```
 
 整体替换对象或数组时 `ref` 方便；稳定的一组字段可用 `reactive`。替换 `reactive` 变量会让使用旧 Proxy 的代码继续连着旧对象，可原地更新，或从一开始用 `ref` 包装。在深层 `reactive` 对象属性中通常解包 Ref，数组索引、Map 等集合访问仍要按 Ref 规则取 `.value`。`readonly` 返回只读代理，`shallowRef` 只跟踪 `.value` 替换，适用于明确手动替换的大型数据或外部状态。
-
 
 ### computed、watch 与 watchEffect
 
@@ -109,7 +107,6 @@ const stop = watchEffect(() => { document.title = `结果 ${matches.value.length
 
 监听 `reactive` 的单个字符串字段要传 `() => filters.name`。`watch(filters, cb)` 直接监听响应式对象时默认深度跟踪，原地修改新旧对象可能指向同一对象。`immediate: true` 先运行一次，`flush: 'post'` 可在组件 DOM 更新后运行，`flush: 'sync'` 会立即触发，需要控制成本。`watchEffect(async () => …)` 自动追踪只发生于第一次 `await` 之前的同步部分。监听请求用 `onCleanup(() => controller.abort())`，Vue 3.5+ 的 `onWatcherCleanup` 必须同步注册。组合异步操作时仍可用序号忽略旧结果。
 
-
 ### 依赖追踪、批处理与 nextTick
 
 读取 Proxy 属性或 `ref.value` 时，Vue 记录当前渲染/计算/监听依赖。写入时触发受影响的工作，Vue 把渲染调度到队列，避免连续写多次就真实更新多次 DOM。模板会编译成渲染函数，组件生成虚拟节点树，更新时比较并修改对应真实节点。`key` 用于匹配可复用节点与组件状态。访问变更后的 DOM 时 `await nextTick()`，等待 Vue 完成当前 DOM 更新批次；请求完成仍需单独 `await`。
@@ -125,14 +122,13 @@ async function showEditor() {
 
 `editorOpen` 是布尔 Ref，`editorInput` 是绑定到可条件渲染输入框的模板 Ref。`?.` 在尚无节点时跳过调用。Vue 3.5+ 可用 `useTemplateRef('editorInput')`，早期 Vue 3 用同名 `ref(null)`。性能排查先看响应式范围、更新次数和列表规模，再考虑 `shallowRef`、虚拟列表或组件懒加载。
 
-
-
 ## Vue 3 响应式与生态
+
+`ref(value)` 返回带 value 的响应式引用，`reactive(object)` 返回代理对象。从 reactive 解构原始值时会失去对该属性的追踪，可用 `toRef(state, "field")` 保持连接。
 
 `ref` 支持原始值和对象，`reactive` 面向对象；`toRef` 保留单个属性的连接，`toRefs` 批量转换响应式对象，`unref` 返回 ref 内部值或原值。
 
 使用 Vue Router 4、Pinia 和 Vite 时区分导航、全局状态和资源构建。组件表单默认 `modelValue`／`update:modelValue`，宏能力随 Vue 小版本变化。
-
 
 Vue 3 默认组件模型传入 `modelValue`，以 `update:modelValue` 发出变更。Vue 3.4+ 的 defineModel 将这一协议包装成可读写的引用。
 
@@ -157,7 +153,6 @@ const emit = defineEmits(['edit'])
 
 父端可用 `<EmployeeRow :row="person" @edit="openEditor"><template #default="{ row }">{{ row.name }}</template></EmployeeRow>`。Props 是父到子的输入，子发事件通知父方。`defineProps()`、`defineEmits()` 是编译宏，在 `<script setup>` 无需导入。宏支持运行时声明或 TypeScript 类型声明。子方不应改 props，复杂对象也应区分独立草稿。组件自定义事件不会跨多层自动冒泡。命名插槽 `<slot name="footer">` 对应父端 `#footer`，作用域插槽可传行对象、索引及操作函数。
 
-
 ### 组件 v-model 与依赖注入
 
 默认 `v-model` 约定 `modelValue` 和 `update:modelValue`。`v-model:page` 对应 `page` 和 `update:page`。Vue 3.4+ `defineModel()` 返回可写 Ref 并生成对应声明。父侧已有来源时，避免子侧单设默认值导致两边初始值不一致。
@@ -170,7 +165,6 @@ const keyword = defineModel({ type: String, required: true })
 ```
 
 `provide(key, value)` 向后代发布依赖，`inject(key, defaultValue?)` 在后代取最近值；同名冲突可用导出的 `Symbol` 作为 key。传入响应式 Ref 可保留响应关系，推荐提供 `readonly(state)` 与显式动作函数。只在父子之间通信时优先 Props/事件。跨多个页面共享的业务状态适合 Pinia。
-
 
 ### 生命周期与 Composables
 
@@ -205,11 +199,9 @@ export function useOnline() {
 
 组合式函数把有状态的逻辑和生命周期一起复用，变量声明在函数体内使每次调用独立。返回各自 Ref，使 `const { online } = useOnline()` 仍可响应。`navigator.onLine` 只能描述浏览器网络提示，接口是否可达还要实际请求。动态组件用 `<component :is="CurrentView">`，切换要缓存可包 `<KeepAlive>`；`Teleport` 可把弹层渲染到 `body` 并保留组件逻辑关系。
 
-
 ## Node.js、npm、Vite 与 TypeScript
 
 依赖由 package.json 和锁文件定义。开发命令走项目 scripts，base 或 publicPath 对齐实际部署路径。开发服务便于调试，构建输出静态文件供部署。
-
 
 ### 工程化与初始化
 
@@ -277,6 +269,8 @@ function select(row: Employee) { selected.value = row; emit('select', row) }
 
 ## 客户端路由与状态管理
 
+路由参数来自当前地址，适合对应可分享的页面或筛选条件。Pinia 保存多个组件需要的数据，例如登录状态。组件局部输入仍可放在本组件的 ref 中，提交或应用筛选时再更新共享状态或路由。
+
 ### Vue Router 4
 
 ```js
@@ -310,7 +304,6 @@ export const useSession = defineStore('session', {
 `createPinia()` 创建插件，入口 `app.use(pinia)`，`defineStore(id, optionsOrSetup)` 返回 `useStore` 函数。`useSession()` 得到当前 Pinia 的 store。组件可直接 `store.canWrite`，解构 state/getters 用 `storeToRefs(store)`，actions 可直接解构。Options Store 的 `$reset()` 重新取 state，Setup Store 自行写 reset。`$patch` 可一次改多字段，`$subscribe` 可观察状态，持久化需要显式实现。表单草稿和表格加载状态留给页面，跨页面共享登录和权限。Ajax 的 401 用统一会话入口清除并引导登录，403 保留登录并提示。
 
 `storeToRefs(store)` 返回 store 的响应式状态和 getter 对应的 ref，便于解构后继续追踪更新。action 直接从 store 调用。脚本中用 .value 访问 ref，模板中的顶层 ref 可自动解包。
-
 
 ## Element Plus 与员工管理
 
@@ -347,7 +340,6 @@ createApp(App).use(ElementPlus, { locale: zhCn }).mount('#app')
 ```
 
 `el-dialog v-model` 接布尔值，Element UI 2 的 `:visible.sync` 不适用于这个接口。`el-form` 的 `model` 是表单对象，`rules.name` 对应 `prop="name"`，可用 `await formRef.value.validate()`，失败需捕获。`resetFields()` 以组件初始值为基准，编辑和新增切换时可先重建草稿再 `clearValidate()`。表单还可用 `el-select`、`el-radio-group`、`el-checkbox-group`、`el-date-picker`；日期传输明确时区或使用 `value-format="YYYY-MM-DD"` 保留纯日期。
-
 
 ### 员工筛选与列表加载
 

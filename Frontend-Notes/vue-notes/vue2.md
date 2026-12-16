@@ -55,7 +55,6 @@ Vue 根据状态渲染界面，通过组件拆分页面。Vue 2 已于 2023 年 
 
 初始请求可在状态可用时发起，需要读取渲染 DOM 的操作放 mounted/onMounted。缓存组件另有激活与停用钩子。由运行时在对应阶段调用，用户不用手动调用生命周期。
 
-
 ### 响应式追踪与变更边界
 
 Vue 2 初始化时对已存在属性定义 getter/setter。渲染读取数据时收集依赖，写入时通知相关 watcher，组件随后批量更新。已有属性连续改几次，一般会在同一轮更新合并。Vue 2 的对象新增/删除属性和直接按下标赋数组元素有检测限制。预先声明根字段，给嵌套已有响应式对象加字段可用 `this.$set`，删除可用 `this.$delete`。
@@ -88,7 +87,6 @@ export default {
 
 `filter(predicate)` 返回新数组。模板使用 `filtered`，不用调用。计算属性中避免发请求或改其他状态。项目搜索可以 watch 后加防抖、取消和过期结果保护，也可在表单提交时明确请求，便于控制页码重置。
 
-
 ### 生命周期
 
 | 钩子 | 可做的事 |
@@ -109,20 +107,19 @@ export default {
 
 组件挂载和浏览器整页资源加载是不同事件。工程中可以先在 `data` 声明 `timer: null`，异步加载也要在销毁时清理。Vue 3 生命周期把 destroy 改为 unmount。
 
-
 ## Vue 2 常用 API 边界
+
+Vue 2 对已声明的 data 属性建立响应式访问。对象新增字段可用 `Vue.set(target, key, value)`。修改状态后，如果必须立即读新 DOM，可用 `this.$nextTick()` 等待渲染队列处理完。
 
 `Vue.set`、`Vue.delete` 用于 Vue 2 对象属性变更，`vm.$nextTick` 等待 DOM 更新，`vm.$emit` 将事件向父组件传递。
 
 项目组合按 Vue 2、Vue Router 3、Vuex 3 阅读。组件 `v-model` 默认 value/input，生命周期销毁钩子为 beforeDestroy/destroyed。
-
 
 Vue 2 原生控件由 v-model 协调值和事件；自定义组件默认使用 `value` 与 `input`。`.sync` 的更新通过 `update:属性名` 事件传给父组件。
 
 ## 组件化与通信
 
 组件定义包含模板和状态逻辑。局部注册写入使用方 components。Vue 2 全局用 Vue.component，Vue 3 用 app.component。在注册范围内的模板标签可渲染对应组件实例。
-
 
 ### 单文件组件、注册和 Props
 
@@ -140,7 +137,6 @@ export default { props: { employee: { type: Object, required: true } } }
 
 父组件用 `<EmployeeRow :employee="row" @edit="openEditor" />` 传数据和监听事件。`props` 描述类型、必填、默认值和验证；对象/数组默认值使用工厂函数。子组件通过 `$emit(name, ...args)` 通知父组件，父侧可接 `id`；组件自定义事件不会沿整个组件树冒泡。表单子组件通常将 prop 映射到本地草稿或事件，直接改 prop 或嵌套对象会破坏数据归属。
 
-
 ### 插槽、自定义 v-model、深层通信
 
 父组件 `<template #default="{ employee }">{{ employee.name.toUpperCase() }}</template>` 消费子组件插槽传出的参数。`<slot name="footer">` 给命名区块，父组件写 `#footer`。Vue 2.6 起可用 `v-slot`，旧工程常有 `slot-scope`。插槽内容运行在父作用域，子方要显式把所需值作为 slot prop 提供。
@@ -155,11 +151,11 @@ export default { props: { value: { type: String, default: '' } } }
 
 父端 `<SearchBox v-model="keyword" />` 默认展开为 `:value="keyword" @input="keyword = $event"`。`model: { prop, event }` 可改约定。`.sync` 对应 `update:propName`。`provide`/`inject` 给深层后代共享依赖，Vue 2 的注入绑定本身没有自动反应性；传入已被观测的对象可保留其属性响应性。跨页面状态用 store，旧 Event Bus 读到 `bus.$on` 时检查相应的 `$off`，迁移时拆清事件来源。
 
-
 ## Vue Router 3 与 Vuex 3
 
-`state` 保存共享状态，getter 读取派生值。用 `commit(type, payload?)` 提交同步修改，用 `dispatch(type, payload?)` 调用 action。
+Router 负责根据 URL 选页面，Vuex 负责跨组件共享状态。Vue 2 工程分别安装对应主版本，入口把 router 和 store 实例传给根 Vue，组件才能访问 `$route`、`$router` 和 `$store`。
 
+`state` 保存共享状态，getter 读取派生值。用 `commit(type, payload?)` 提交同步修改，用 `dispatch(type, payload?)` 调用 action。
 
 ### 路由配置、参数和守卫
 
@@ -211,7 +207,6 @@ export default new Vuex.Store({
 
 依赖由 package.json 和锁文件定义。开发命令走项目 scripts，base 或 publicPath 对齐实际部署路径。开发服务便于调试，构建输出静态文件供部署。
 
-
 ### 构建链和依赖
 
 Node.js 运行本机开发工具，npm 安装、锁定依赖并执行 `package.json` 的 `scripts`。Vue CLI 已进入维护模式，旧工程常用 `@vue/cli-service` 驱动 webpack。webpack 依据入口和 import 构建依赖图，`vue-loader` 编译 SFC，Babel 处理 JavaScript 目标兼容，CSS loader/插件处理样式和提取资源。Vue 2 旧工程常需保证 `vue-template-compiler` 与 `vue` 一致，核对 Vue 2.7 与 vue-loader 的编译器配置。
@@ -261,7 +256,6 @@ Vue.use(ElementUI)
 ```
 
 `data` 是行数组，`prop` 选择列字段，复杂单元格用作用域插槽。`total` 是全部符合条件的记录数，`page-size` 是页容量。`current-change` 传新页码，修改筛选要重置为第一页。对话框的 `.sync` 与 `visible` 属于 Element UI 写法。输入校验靠 `el-form` 的 `model`/`rules` 与 `el-form-item` 的 `prop`，`this.$refs.form.validate(valid => …)` 中确认通过再提交。慢请求期间禁止重复提交，校验前后捕获后端业务错误。
-
 
 ## 员工管理工程与迁移
 
