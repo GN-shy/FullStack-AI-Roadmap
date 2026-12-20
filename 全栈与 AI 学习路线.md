@@ -9,7 +9,7 @@
 3. **JavaScript**　变量与类型 → 数组和对象 → 函数、作用域、闭包 → `this`、原型、ES 模块 → DOM、事件委托和本地存储。
 4. **HTTP 与网络请求**　请求方法、状态码、请求头、JSON → Promise、事件循环、`async/await` → Fetch、Axios、请求拦截、错误处理、取消请求、CORS。
 5. **TypeScript**　基础类型 → 接口、联合类型和类型收窄 → 泛型 → API 数据与组件类型。
-6. **Vue**　Vue 2 基础 → Vue 3 与 Vite → 模板与指令 → 响应式 → 生命周期 → 组件通信与插槽 → Composables → Vue Router 4 → Pinia → TypeScript 与工程化。
+6. **Vue**　Vue 3 与 Vite → 模板与指令 → 响应式 → 生命周期 → 组件通信与插槽 → Composables → Vue Router 4 → Pinia → TypeScript 与工程化 → Vue 2 基础（旧项目识读）。
 7. **前端工程化**　Git、Node.js、npm → Vite、环境变量、开发代理与构建 → DevTools → 组件测试与端到端测试 → Webpack 基础。
 
 ## 02 Java SE
