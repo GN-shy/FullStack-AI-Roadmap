@@ -19,7 +19,7 @@ HTML、CSS、JavaScript、TypeScript、Vue 与前端工程化的学习笔记和�
 | [Webpack](WebPack/) | 入口与输出、Loader、Plugin、资源处理、开发服务器和打包优化。 |
 | [小兔鲜儿综合练习](css%E7%BB%BC%E5%90%88%E7%BB%83%E4%B9%A0--%E5%B0%8F%E5%85%94%E9%B2%9C%E5%84%BF/) | 前端首页布局练习的实现源码、静态素材与原始设计稿。 |
 | [前端练习](exercise/) | 独立的 HTML／CSS 小练习，包括等高布局、愿望单与视差效果。 |
-| [Vue 2 与 Vue 3](vue-notes/) | 响应式、组件通信、路由、Vuex、Pinia，以及 Vue 2 与 Vue 3 的课程案例。 |
+| [Vue 2 与 Vue 3](vue-notes/) | Vue 2 基础、Vue 3 模板与响应式、组件通信、Vue Router 4、Pinia、TypeScript 和工程化。 |
 
 ## 笔记索引
 
